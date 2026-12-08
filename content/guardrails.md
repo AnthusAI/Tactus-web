@@ -155,6 +155,10 @@ This is the difference between "the agent promised not to" and "the system made 
 
 Each dimension reduces a different class of risk. Together, they create a holistic approach to safe agent autonomy where the right thing is structurally easier than the wrong thing.
 
+### Policy: rules the runtime enforces
+
+Tactus checks every tool call, model call, sub-procedure call and human step against a [Dogwood policy](/policy/) before it happens. The procedure's author writes rules in a `Policy([[...]])` block, and whoever runs the procedure adds their own file; an action runs only when both allow it. Rules can look back through the run (an approval in the last hour, at most three emails in ten minutes) and the history survives pauses. This works with or without a container.
+
 ### Tool boundaries (validation and policy)
 
 Tools are the seam where probabilistic behavior meets deterministic code — which makes them the right place to enforce rules you can’t safely delegate to a model.
@@ -180,7 +184,7 @@ Without durable approvals, “human in the loop” only works in toy workflows. 
 
 ### Sandboxing + secretless execution
 
-Once you let an agent write files or run code, you want a cage. Tactus runs orchestration inside a sandboxed Lua environment, and (when sandboxing is enabled) executes within an ephemeral container.
+Once you let an agent write files or run code, you want a cage. Tactus runs orchestration inside a sandboxed Lua environment, and, when you choose the Docker sandbox, executes within an ephemeral container. See [Sandboxing and the layer model](/sandboxing/).
 
 The goal isn’t to prevent all mistakes. It’s to reduce blast radius: limit what the runtime can touch, keep runs isolated from each other, and avoid accidental leakage of sensitive information.
 
@@ -249,6 +253,7 @@ Tactus makes them first-class — so you can build systems that are powerful *an
 
 If you want the deeper technical details, these chapters go into the implementation layers: threat modeling, sandboxing, and secretless execution.
 
+- [Policy](/policy/) and [Sandboxing and the layer model](/sandboxing/)
 - [Learning Tactus](https://anthusai.github.io/Learning-Tactus/)
 - [Threat modeling + guardrails](https://anthusai.github.io/Learning-Tactus/chapters/12-threat-modeling-and-guardrails/)
 - [Sandboxing layers](https://anthusai.github.io/Learning-Tactus/chapters/13-sandboxing-layers-lua-vm-and-containers/)

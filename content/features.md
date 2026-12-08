@@ -14,12 +14,16 @@ Tactus is a language + runtime for building tool-using agents that can run safel
 The headline feature is not a keyword — it’s the control surface: sandboxing, capability control, durable HITL, and a secretless broker boundary (so even if something breaks in, there’s nothing valuable inside to steal).
 
 :::card-grid{columns=3 label="Highlights"}
-:::card{title="Docker sandbox by default" icon="svg-box"}
-Procedures run in a Lua sandbox inside a Docker container: keep the monkey in the box, and keep sensitive information out of the box.
+:::card{title="Optional Docker sandbox" icon="svg-box"}
+Procedures always run in a Lua sandbox. For untrusted procedures, add a Docker container: keep the monkey in the box, and keep sensitive information out of the box.
 :::
 
-:::card{title="Networkless by default" icon="svg-wifi-off"}
-Keep the sandbox on **network: none**. This reduces the blast radius: the agent can’t download arbitrary code or steal data directly from inside the runtime environment.
+:::card{title="Policy in the runtime" icon="svg-lock"}
+Dogwood rules decide which tool calls, model calls, human steps and file or web actions are allowed, with an author layer and an operator layer that must both agree. Enforced with or without Docker. [Read: Policy](/policy/)
+:::
+
+:::card{title="Sealed network option" icon="svg-wifi-off"}
+When you use the Docker sandbox, you can set **network: none**. This reduces the blast radius: the agent can’t download arbitrary code or steal data directly from inside the runtime environment.
 :::
 
 :::card{title="API keys stay outside the sandbox" icon="svg-key"}
@@ -83,9 +87,9 @@ local approved = Human.approve({
 
 {{icon box}}
 
-## Docker sandbox by default
+## Optional Docker sandbox
 
-Procedures run in a Lua sandbox inside a Docker container: keep the monkey in the box, and keep sensitive information out of the box.
+Procedures always run in a Lua sandbox. For untrusted procedures, add a Docker container: keep the monkey in the box, and keep sensitive information out of the box.
 
 ```lua
 agent = Agent {
@@ -98,7 +102,7 @@ agent = Agent {
 
 ## Networkless by default
 
-Keep the sandbox on **network: none**. This reduces the blast radius: the agent can’t download arbitrary code or exfiltrate data directly from inside the runtime environment.
+When you use the Docker sandbox, you can set **network: none**. This reduces the blast radius: the agent can’t download arbitrary code or exfiltrate data directly from inside the runtime environment.
 
 ```lua
 -- In production, keep the runtime container networkless.

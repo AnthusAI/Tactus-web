@@ -12,7 +12,7 @@ A language + runtime for tool-using agents
 
 Tool-using agents are useful—and dangerous: run them unattended and you’re giving a monkey a razor blade and hoping for the best.
 
-Tactus gives you a high-level language for building tool-using agents, with capability and context control, durable workflows, and default-on sandboxing and container isolation so they can run unattended without touching your host—or your API keys.
+Tactus gives you a high-level language for building tool-using agents, with capability and context control, durable workflows, and a layered sandbox (Lua, policy, optional container) so they can run unattended without touching your host—or your API keys.
 
 ::button{href="/getting-started/" label="Get started" size="lg"}
 ::button{href="https://github.com/AnthusAI/Tactus" label="View code" size="lg" variant="secondary"}
@@ -262,7 +262,7 @@ A real finance workflow started as a supervised Skill that processes an Excel fi
 :::
 
 :::callout{kind="tip" title="Tactus in a nutshell"}
-A high-level agent programming model, with default-on sandboxing and container isolation, capability and context control, human-in-the-loop gates, and durable checkpoints so long-running workflows can pause, resume, and be audited safely.
+A high-level agent programming model, with a layered sandbox (Lua, policy, optional container), capability and context control, human-in-the-loop gates, and durable checkpoints so long-running workflows can pause, resume, and be audited safely.
 :::
 
 ## Built for real systems
@@ -270,11 +270,11 @@ A high-level agent programming model, with default-on sandboxing and container i
 When you’re not there to supervise, the runtime has to be the guardrail: container isolation, networkless execution, and tools that can use secrets without putting them in the agent runtime.
 
 :::card-grid{columns=3 label="Highlights"}
-:::card{title="Docker sandbox by default" icon="svg-box"}
-Procedures run in a Lua sandbox inside a Docker container: keep the monkey in the box, and keep sensitive information out of the box.
+:::card{title="Optional Docker sandbox" icon="svg-box"}
+Procedures always run in a Lua sandbox. For untrusted procedures, add a Docker container: keep the monkey in the box, and keep sensitive information out of the box.
 :::
 
-:::card{title="Networkless by default" icon="svg-wifi-off"}
+:::card{title="Sealed network option" icon="svg-wifi-off"}
 Keep the runtime container on `network: none`, while still calling models and tools through a host transport (e.g. `stdio`).
 :::
 
@@ -318,9 +318,11 @@ You can’t drive fast without brakes. Guardrails are the prerequisite for deleg
 
 ## Sandboxing & Isolation {#sandboxing}
 
-Agents run in a Lua sandbox inside a networkless container, constraining what they can touch and firewalling side effects. Privileged operations are brokered by a separate process that holds the secrets. It’s like letting a burglar into an empty building: even if the agent is compromised, there’s nothing valuable inside to steal—and nowhere to send it.
+Agents run in a Lua sandbox under a Dogwood policy and, optionally, inside a networkless container, constraining what they can touch and firewalling side effects. Privileged operations are brokered by a separate process that holds the secrets. It’s like letting a burglar into an empty building: even if the agent is compromised, there’s nothing valuable inside to steal—and nowhere to send it.
 
-::button{href="/guardrails/#sandboxing" label="Read: Sandboxing"}
+::button{href="/sandboxing/" label="Read: Sandboxing"}
+
+::button{href="/policy/" label="Read: Policy"}
 
 
 ::island{name="ContainerSandboxDiagram"}

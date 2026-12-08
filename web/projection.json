@@ -98,6 +98,14 @@
           {
             "label": "Guardrails for Agent Autonomy",
             "href": "/guardrails/"
+          },
+          {
+            "label": "Policy",
+            "href": "/policy/"
+          },
+          {
+            "label": "Sandboxing and Layers",
+            "href": "/sandboxing/"
           }
         ]
       },

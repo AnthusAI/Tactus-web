@@ -118,3 +118,21 @@ Mock agents in CI (deterministic):
   }
 
   tactus test file.tac --mock
+
+================================================================================
+HOSTS (PREVIEW)
+================================================================================
+
+The same .tac file runs unchanged locally, as an AWS Lambda durable function,
+and on Amazon Bedrock AgentCore. Only the host adapter differs: where saved
+steps live, how a waiting run continues, how events arrive. There is no AWS
+primitive or import in a .tac file. AWS hosts are optional extras
+(tactus[aws-durable], tactus[agentcore]); base Tactus never imports AWS.
+
+- Dogwood policy is enforced in the Tactus runtime on every host. AgentCore
+  Policy decides only at a Gateway and is an extra operator layer; both must
+  allow. Tactus policy is not an operating system firewall; on AgentCore the
+  network boundary is the runtime network mode.
+- These adapters are preview (open pull requests in AnthusAI/Tactus). Do not
+  describe Tactus itself as alpha: it is production-proven.
+- Pages: /hosts/, /durable-lambda/, /agentcore/, /reactive-procedures/

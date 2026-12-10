@@ -19,7 +19,7 @@ Sessions, the Python host and the Lambda handler are new. The commands and code 
 ::band
 ## The idea in one minute {#idea}
 
-The whole example is [`examples/87-short-run-support-agent.tac`](https://github.com/AnthusAI/Tactus/blob/develop/examples/87-short-run-support-agent.tac), and it is also chapter 8 of the [examples](/examples/reactive-agents/). Imagine a small shop's support inbox answered by an agent. A customer writes about a broken order, and the agent refunds it and replies. Later the customer writes again, "did you refund my order?", and the agent should know, because it is the same agent.
+The whole example is [`examples/87-short-run-support-agent.tac`](https://github.com/AnthusAI/Tactus/blob/develop/examples/87-short-run-support-agent.tac), and it is also chapter `08-reactive-agents` of the [examples](/examples/reactive-agents/). Imagine a small shop's support inbox answered by an agent. A customer writes about a broken order, and the agent refunds it and replies. Later the customer writes again, "did you refund my order?", and the agent should know, because it is the same agent.
 
 Run the same procedure twice with the same session name:
 
@@ -200,7 +200,7 @@ tactus agentcore deploy desk.zip --procedure procs/87-short-run-support-agent.ta
 tactus agentcore invoke '{"input": {"kind": "email", "id": "m-1", "from": "ada@example.org", "subject": "Refund please", "body": "Order A100 arrived broken.", "now_epoch": 1700000000}}' --session support-desk-0000000000000000000000000001
 ```
 
-The runtime session id is the agent's identity. AgentCore requires at least 33 characters, so give each agent a long, stable id. State, conversation history and policy history live in AgentCore Memory, and the runtime serializes invocations of one session. Ticks come from an EventBridge schedule that invokes the same session. The roles, costs and limits are on the [AgentCore page](/agentcore/).
+The runtime session id is the agent's identity. AgentCore requires at least 33 characters, so give each agent a long, stable id. State, conversation history and policy history live in AgentCore Memory, and the runtime serializes invocations of one session. A tick is an invocation of the same session with `{"input": {"kind": "tick"}}`. The runtime adds `now_epoch` when it is missing, so any caller can send it: `tactus agentcore invoke '{"input": {"kind": "tick"}}' --session <the session id>`. A recurring schedule that makes the same invocation has not yet been run on real AWS. The roles, costs and limits are on the [AgentCore page](/agentcore/).
 
 ### Plain Lambda {#plain-lambda}
 
@@ -225,7 +225,9 @@ A tick is a message that EventBridge Scheduler puts on the same queue every minu
 
 You can also invoke the function directly with that JSON, which is handy for a first test. For a host without a FIFO queue, `DynamoDbSessionLock` is a lease in the same table that you pass to `ShortRunHost`.
 
-A working CDK stack for this, `TactusShortRunDesk`, with the queue, table, function and schedule, is in [AnthusAI/Tactus-examples](https://github.com/AnthusAI/Tactus-examples/tree/main/deploy/aws-cdk) under `deploy/aws-cdk/`. It runs the chapter 8 example unchanged.
+A working CDK stack for this, `TactusShortRunDesk`, with the queue, table, function and schedule, is in [AnthusAI/Tactus-examples](https://github.com/AnthusAI/Tactus-examples/tree/main/deploy/aws-cdk) under `deploy/aws-cdk/`. It runs the `08-reactive-agents` example unchanged.
+
+In that stack the queue has content-based deduplication on, because EventBridge Scheduler cannot set a deduplication id, so each tick body carries `aws.scheduler.scheduled-time` to stay unique and not be dropped. The queue's visibility timeout is 6 minutes, so a bad message reaches the dead-letter queue about 18 minutes after it arrives, and it blocks that session until then. The function reads the model key from Secrets Manager at cold start (`TACTUS_MODEL_KEY_SECRET_ID`, set from the `openai_secret_id` context option), so the key is never stored in the function environment or the template. You need Docker running, a recent CDK CLI (`npx aws-cdk@2` always works), `cdk bootstrap`, and about ten minutes for the first deploy. When you install Tactus from a branch, pin it to a commit SHA, because Docker caches the pip layer by the requirement text. Run only one `cdk deploy` per account at a time on one machine.
 
 The table item for a session holds the state, the saved history and the policy history, and DynamoDB limits an item to 400 KB. At the default of 100 messages per agent that is comfortable for chat-sized messages. If your agents exchange long documents, lower `saved_history_message_limit` or keep the documents out of the conversation.
 

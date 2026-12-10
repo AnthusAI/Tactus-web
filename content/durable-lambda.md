@@ -127,6 +127,17 @@ The function resumes, waits out the cooling-off time without compute, and finish
 cdk destroy
 ```
 
+Stop any running execution first with `aws lambda stop-durable-execution --durable-execution-arn <arn>`. Otherwise CloudFormation can fail deleting the function version and leave the stack in `DELETE_FAILED`.
+
+**Options for every stack.** Pass these with `-c name=value`:
+
+| Context option | Meaning |
+| --- | --- |
+| `stack_name_suffix` | Appended to every stack name, so you can run a second copy beside the first. Pass the same value to `cdk destroy`. |
+| `bootstrap_qualifier` | The qualifier of a customized `cdk bootstrap --qualifier`. Without it the stacks use the default qualifier. |
+| `stacks` | Limits which of the stacks are created. |
+| `operator_policy_file` | A Dogwood operator policy file baked into the image. It needs a Tactus build whose Lambda handlers read `TACTUS_OPERATOR_POLICY_PATH` (Tactus PR 152). |
+
 ### Your own handler
 
 Package your `.tac` file with `tactus[aws-durable]`, set the function handler to `tactus.adapters.aws_durable.lambda_handler.handler`, and set `TACTUS_PROCEDURE_PATH` to the file. The invocation event is the procedure input.

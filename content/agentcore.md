@@ -44,13 +44,13 @@ tactus agentcore destroy
 | Command | What it does |
 | --- | --- |
 | `package` | Installs Tactus and its dependencies as wheels for the chosen architecture into a zip, adds your procedure under `procs/` and a `main.py`. About 90 to 100 MB. Nothing is compiled on your machine. |
-| `deploy` | Uploads the zip, creates an AgentCore Memory resource and the runtime, and waits until it is ready (about four minutes). Everything is named `tactus_agentcore_...` and tagged `purpose=tactus-agentcore`. A failed deploy deletes what it created. |
+| `deploy` | Uploads the zip, creates an AgentCore Memory resource and the runtime, and waits until it is ready, which takes four to nine minutes (about 8.5 in the last measured deployment). Everything is named `tactus_agentcore_...` and tagged `purpose=tactus-agentcore`. The names cannot be changed, so find your resources by that tag. A failed deploy deletes what it created. |
 | `invoke` | Sends a payload and prints the outcome. A new session id is made unless you pass `--session`. |
-| `destroy` | Deletes the runtime, memory and uploaded code. Safe to run twice. |
+| `destroy` | Deletes the runtime, memory and uploaded code. Safe to run twice: the second run finds no record file and reports that there is nothing to delete. |
 
 `--arch` is `arm64` (the default, about 15% cheaper per hour) or `x86_64`; it cannot change after the runtime is created. `--env NAME` copies a variable such as a model key from your shell into the runtime without printing it or writing it to the deployment record. The runtime's code directory is read-only, so a procedure that writes files must write under `/tmp`.
 
-Add `--short-run-session` to `deploy` to run a reactive agent from short runs. Every invocation of a runtime session then becomes one short run, and the session keeps its `State`, conversation history and policy history between invocations in AgentCore Memory. It sets `TACTUS_SHORT_RUN_SESSION=true` in the runtime's environment, and `TACTUS_SAVED_HISTORY_MESSAGE_LIMIT` (default 100) bounds the saved messages per agent. The runtime session id is the agent's identity, so give each agent a long, stable id. The walk-through, with the example and the clock ticks, is [Reactive agents from short runs](/reactive-agents/#agentcore).
+Add `--short-run-session` to `deploy` to run a reactive agent from short runs. Every invocation of a runtime session then becomes one short run, and the session keeps its `State`, conversation history and policy history between invocations in AgentCore Memory. It sets `TACTUS_SHORT_RUN_SESSION=true` in the runtime's environment, and `TACTUS_SAVED_HISTORY_MESSAGE_LIMIT` (default 100) bounds the saved messages per agent. The runtime session id is the agent's identity, so give each agent a long, stable id. The runtime also stamps the current time, in seconds, into the procedure input named by `TACTUS_CLOCK_INPUT_NAME` (default `now_epoch`) when an invocation does not carry one, so a scheduled tick needs no clock of its own. A tick is `tactus agentcore invoke '{"input": {"kind": "tick"}}' --session <id>`. In Memory the session is stored as `<procedure file name without .tac>-<runtime session id>`. The walk-through, with the example and the clock ticks, is [Reactive agents from short runs](/reactive-agents/#agentcore).
 
 ## Invoke and resume {#invoke}
 
@@ -142,7 +142,7 @@ All in one account in us-east-2, through the least-privilege deployer role, with
 | Lua `io`, `os.execute`, `require("socket")` | Not available. |
 | The runtime role reading another memory | Denied by IAM. |
 
-**Not verified yet:** a session busy for more than 15 minutes (`/ping` handling), what the AgentCore Policy decision log contains, what a session receives under the IAM agent identity preview, a real bill, `--short-run-session` agents, and always-on [reactive procedures](/reactive-procedures/) on AgentCore. A run whose host is lost mid-step repeats that step.
+**Not verified yet:** a session busy for more than 15 minutes (`/ping` handling), what the AgentCore Policy decision log contains, what a session receives under the IAM agent identity preview, a real bill, a recurring schedule that sends ticks to a `--short-run-session` agent, and always-on [reactive procedures](/reactive-procedures/) on AgentCore. A run whose host is lost mid-step repeats that step.
 
 ## Limits {#limits}
 

@@ -101,7 +101,7 @@ This is the recurring theme: the language expresses what the procedure needs, an
 
 ### Runnable examples
 
-Want to see full procedures that use HITL primitives? Start with the [Human-in-the-Loop examples](/examples/human-in-the-loop/) chapter, or jump straight into [Basic HITL](/examples/human-in-the-loop/basic-hitl/) and [Agent-driven approval](/examples/human-in-the-loop/agent-driven-approval/).
+Want to see full procedures that use HITL primitives? Start with the [Human-in-the-Loop examples](https://github.com/AnthusAI/Tactus-examples/tree/main/03-human-in-the-loop), or jump straight into [Basic HITL](https://github.com/AnthusAI/Tactus-examples/blob/main/03-human-in-the-loop/01-basic-hitl.tac) and [Agent-driven approval](https://github.com/AnthusAI/Tactus-examples/blob/main/03-human-in-the-loop/02-agent-driven-approval.tac). To run an approval as an AWS Lambda durable function, see [Durable Lambda](/durable-lambda/).
 
 ::band{columns="cta"}
 ## Ready to start building?

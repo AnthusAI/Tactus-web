@@ -82,7 +82,7 @@ These host adapters are new. This table says what is real today, so you can plan
 | Part | State | Where |
 | --- | --- | --- |
 | Local runs, policy, the Docker sandbox | Released | [Policy](/policy/), [Sandboxing](/sandboxing/) |
-| Durable Lambda adapter, approvals, timed waits, children, policy across pauses | Preview. Built and tested locally under the SDK's test runner; open pull request [#145](https://github.com/AnthusAI/Tactus/pull/145). The example stack has not been deployed to a real AWS account yet. | [Durable Lambda](/durable-lambda/) |
+| Durable Lambda adapter, approvals, timed waits, children, policy across pauses | Preview. Open pull request [#145](https://github.com/AnthusAI/Tactus/pull/145). The example stack was run on real AWS in us-east-2 on 9 December 2026: deploy, invoke through the `live` alias, approval through the endpoint, the timed wait and the callback timeout. Executions that last for days have not been run. | [Durable Lambda](/durable-lambda/) |
 | Reactive agents from short runs: sessions, `ShortRunHost`, the Lambda handler, `deploy --short-run-session` | Preview. New, and the example runs without a model under `--mock`. This site does not list the plain Lambda or AgentCore short-run paths as verified on real AWS. | [Reactive agents](/reactive-agents/) |
 | Reactive procedures (the always-on option), local | Preview. Open pull request [#144](https://github.com/AnthusAI/Tactus/pull/144). | [Reactive procedures](/reactive-procedures/) |
 | Reactive procedures on Lambda (one long-lived durable execution) | Preview. Open pull request [#146](https://github.com/AnthusAI/Tactus/pull/146); runs locally against a fake table, not yet on real AWS. | [Reactive procedures](/reactive-procedures/#lambda) |

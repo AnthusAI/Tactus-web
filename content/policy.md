@@ -255,6 +255,10 @@ A procedure can pause for a person, for child procedures, or until a scheduled t
 
 If the policy changes while a run is paused, the run refuses to resume rather than silently applying different rules. Pass `--accept-changed-policy` to resume under the new policy; Tactus warns about every recorded decision the new policy would have made differently.
 
+:::callout{kind="warning" title="Redeploying does not change a paused run"}
+On an AWS Lambda durable function, a paused execution is pinned to the function version that started it. If you redeploy a tighter policy while an execution waits for approval, it resumes on the old version with the old policy: in testing, a refund of 900 went through on a resumed run that the new cap denies. Stop or finish in-flight executions before you tighten a policy. See [Durable Lambda](/durable-lambda/#policy).
+:::
+
 ::band{tone="muted"}
 ## Operator policy {#operator}
 
@@ -340,6 +344,8 @@ There is one operator policy per run. Tactus uses the first one it finds, in thi
 
 `operator_policy` is ignored, with a warning, in any configuration file that can ship alongside a procedure, so a procedure cannot bring its own operator policy or clear yours. If the operator policy cannot be read, does not parse, or does not type-check, nothing runs; Tactus never falls back to running without it.
 
+The ready-made AWS entry points (the durable, reactive and short-run Lambda handlers, and the AgentCore runtime) read one environment variable instead: `TACTUS_OPERATOR_POLICY_PATH`, a policy file packaged with the code. `tactus agentcore package --operator-policy FILE` packages the file and sets the variable; on Lambda, copy the file into the image and set the variable yourself. A variable that names a missing file stops the host instead of running without the policy.
+
 An operator policy is usually written once and applied to many procedures, so a rule that names a tool a given procedure does not have is set aside with a warning instead of being an error. For a procedure you are about to run unattended, write the operator policy as an allow-list that permits only what you have approved.
 
 To check that a procedure's specifications still pass under your policy: `tactus test refunds.tac --mock --policy operator.dw`.
@@ -371,6 +377,8 @@ Policy uses the official Dogwood Python package, `dogwood-aws`, which ships with
 ## Policy on every host {#hosts}
 
 The runtime enforces policy wherever the procedure runs: on your machine, on plain AWS Lambda, as an [AWS Lambda durable function](/durable-lambda/), and on [Amazon Bedrock AgentCore](/agentcore/), the default AWS host for agent procedures. The history that rules look at is saved with the run and restored when it resumes, so a daily limit still counts what happened before a pause that lasted hours. On AgentCore, AgentCore Policy can add a second operator layer at a Gateway, and both must allow. Tactus policy is not an operating system firewall; see [which controls each layer covers](/agentcore/#controls). A [reactive agent built from short runs](/reactive-agents/) keeps its policy history in the session, so a rule such as one refund per order in 24 hours holds across runs, and history older than the longest `within` window is dropped after each run. That is separate from pausing: a run that waits for a person is durability, described above. The always-on [reactive procedures](/reactive-procedures/) add the `event.receive`, `timer.fire` and `outbox.send` actions, described in [Reactive procedures](/reactive-procedures/#policy). [Choosing a host](/choosing-a-host/) compares the hosts.
+
+On a hosted runtime, allowed tool calls are not logged. Only denials are, as `[POLICY] deny ...` lines in CloudWatch. The allows are in the saved policy history, which also records each tool call's input.
 
 ::band
 ## Read the full reference {#reference}

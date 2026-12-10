@@ -120,7 +120,7 @@ Mock agents in CI (deterministic):
   tactus test file.tac --mock
 
 ================================================================================
-HOSTS (PREVIEW)
+HOSTS (RELEASED IN 0.55.0)
 ================================================================================
 
 The same .tac file runs unchanged locally, as an AWS Lambda durable function,
@@ -133,6 +133,6 @@ primitive or import in a .tac file. AWS hosts are optional extras
   Policy decides only at a Gateway and is an extra operator layer; both must
   allow. Tactus policy is not an operating system firewall; on AgentCore the
   network boundary is the runtime network mode.
-- These adapters are preview (open pull requests in AnthusAI/Tactus). Do not
+- These adapters are released in Tactus 0.55.0. Do not
   describe Tactus itself as alpha: it is production-proven.
 - Pages: /hosts/, /durable-lambda/, /agentcore/, /reactive-procedures/

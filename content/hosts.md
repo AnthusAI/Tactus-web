@@ -67,19 +67,17 @@ Two differences live in the host, not in your procedure:
 - **A waiting AgentCore run holds no connection.** Each invocation returns an outcome, and the caller, a schedule or another run invokes the session again.
 
 ::band
-## What is released and what is preview {#status}
+## What is released {#status}
 
-These host adapters are new. This table says what is real today, so you can plan around it.
+All four host pieces below ship in Tactus 0.55.0 (`pip install "tactus[aws-durable]"` or `"tactus[agentcore]"`). The table says what has been run on real AWS, so you can plan around it.
 
 | Part | State | Where |
 | --- | --- | --- |
 | Local runs, policy, the Docker sandbox | Released | [Policy](/policy/), [Sandboxing](/sandboxing/) |
-| Durable Lambda adapter, approvals, timed waits, children, policy across pauses | Preview. Built and tested locally under the SDK's test runner; open pull request [#145](https://github.com/AnthusAI/Tactus/pull/145). The example stack has not been deployed to a real AWS account yet. | [Durable Lambda](/durable-lambda/) |
-| Reactive (event-driven) procedures, local | Preview. Open pull request [#144](https://github.com/AnthusAI/Tactus/pull/144). | [Reactive procedures](/reactive-procedures/) |
-| Reactive procedures on Lambda | Preview. Open pull request [#146](https://github.com/AnthusAI/Tactus/pull/146); runs locally against a fake table, not yet on real AWS. | [Reactive procedures](/reactive-procedures/#lambda) |
-| AgentCore adapter | Preview. Draft pull request [#148](https://github.com/AnthusAI/Tactus/pull/148). Run and torn down on real AWS in us-east-2 on 9 and 10 December 2026. | [AgentCore](/agentcore/) |
-
-Preview means the design and the behaviour on these pages are what the pull requests implement, and details can change before they merge into a release.
+| Durable Lambda adapter, approvals, timed waits, children, policy across pauses | Released in 0.55.0. The example stack was deployed to real AWS (us-east-2): deploy, invoke, approval, timed wait and callback timeout worked. Executions that last for days have not been run. | [Durable Lambda](/durable-lambda/) |
+| Reactive (event-driven) procedures, local | Released in 0.55.0. | [Reactive procedures](/reactive-procedures/) |
+| Reactive procedures on Lambda | Released in 0.55.0. The example stack ran on real AWS, including policy denials at dispatch time. | [Reactive procedures](/reactive-procedures/#lambda) |
+| AgentCore adapter | Released in 0.55.0 as `tactus[agentcore]`. Run and torn down on real AWS in us-east-2. | [AgentCore](/agentcore/) |
 
 ::band{tone="muted"}
 ## Policy and the network on every host {#policy}

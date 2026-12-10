@@ -10,8 +10,8 @@ A procedure that waits for a person, waits for a date, or simply runs for a long
 
 ::button{href="#deploy" label="Deploy it" size="lg"}
 
-:::callout{kind="warning" title="Preview"}
-The adapter is in open pull request [#145](https://github.com/AnthusAI/Tactus/pull/145). It runs approvals, timed waits and child waits locally under the SDK's test runner. The example stack synthesizes and its tests pass, but it has **not been deployed to a real AWS account yet**, so the deploy, invoke and approve steps below are unverified against AWS. See [all hosts](/hosts/#status).
+:::callout{kind="info" title="Released in 0.55.0"}
+The durable Lambda adapter ships in Tactus 0.55.0 as `tactus[aws-durable]`. The example stack was deployed to real AWS (us-east-2, December 2026): deploy, invoke, approval, the timed wait and the callback timeout all worked. See [all hosts](/hosts/#status).
 :::
 
 ::band

@@ -10,8 +10,8 @@ A Tactus procedure can run on [AgentCore Runtime](https://docs.aws.amazon.com/be
 
 ::button{href="#deploy" label="Deploy it" size="lg"}
 
-:::callout{kind="warning" title="Preview"}
-The adapter is in draft pull request [#148](https://github.com/AnthusAI/Tactus/pull/148). It was run on real AWS (us-east-2, 9 and 10 December 2026) and everything it created was torn down. Details are under [what was verified](#verified). It is optional: base Tactus never imports it.
+:::callout{kind="info" title="Released in 0.55.0"}
+The AgentCore adapter ships in Tactus 0.55.0 as `tactus[agentcore]`. It was run on real AWS (us-east-2, December 2026) and everything it created was torn down. Details are under [what was verified](#verified). It is optional: base Tactus never imports it.
 :::
 
 ::band
@@ -21,7 +21,7 @@ The example [`85-durable-long-running.tac`](https://github.com/AnthusAI/Tactus/b
 
 ## Deploy {#deploy}
 
-The runtime is a direct-code deployment: a zip of Tactus and your procedure, no container. You need a bucket for the code, an execution role for the runtime and, only if the procedure defers or puts timeouts on `Human.*`, a scheduler role. The roles are least-privilege policies, each permission tested by removing it, in [`docs/agentcore-iam/`](https://github.com/AnthusAI/Tactus/tree/claude/project-thread-8qtskr/docs/agentcore-iam).
+The runtime is a direct-code deployment: a zip of Tactus and your procedure, no container. You need a bucket for the code, an execution role for the runtime and, only if the procedure defers or puts timeouts on `Human.*`, a scheduler role. The roles are least-privilege policies, each permission tested by removing it, in [`docs/agentcore-iam/`](https://github.com/AnthusAI/Tactus/tree/main/docs/agentcore-iam).
 
 ```bash
 pip install "tactus[agentcore]"

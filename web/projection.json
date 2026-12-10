@@ -110,6 +110,27 @@
         ]
       },
       {
+        "label": "Hosts",
+        "children": [
+          {
+            "label": "Hosts Compared",
+            "href": "/hosts/"
+          },
+          {
+            "label": "Durable Lambda",
+            "href": "/durable-lambda/"
+          },
+          {
+            "label": "AgentCore",
+            "href": "/agentcore/"
+          },
+          {
+            "label": "Reactive Procedures",
+            "href": "/reactive-procedures/"
+          }
+        ]
+      },
+      {
         "label": "Get Started",
         "href": "/getting-started/"
       },

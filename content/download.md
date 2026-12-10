@@ -11,12 +11,8 @@ The desktop environment for building, running, and debugging Tactus agents.
 ::band
 ::island{name="ReleaseLinks"}
 
-:::callout{kind="warning" title="Warning: Alpha Version"}
-The version number starts with 0., which means this is an alpha release. The feature set is not complete and is changing rapidly. I am moving fast and breaking things, making breaking changes literally every day.
-
-If you're willing to sign up for an adventure, you have a chance to get early, high-level support and shape the future of the language, but I can't make any guarantees about stability, especially over the next couple of months.
-
-Tactus is already a mission-critical technology in production for my own projects, but it is not publicly supported yet—use it at your own risk.
+:::callout{kind="note" title="Production-proven, still moving fast"}
+Tactus has been in production use for more than a year. The version number still starts with 0., so the language and the desktop apps keep changing and breaking changes can land between releases. Pin the version you depend on and read the release notes when you upgrade.
 :::
 
 **Note on Desktop Apps:** Please note that the Electron apps are less tested than running the web application through Node. They share a common codebase, but have platform differences. My development focus is primarily on the Node web application.

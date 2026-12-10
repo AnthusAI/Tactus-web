@@ -367,6 +367,11 @@ A procedure with no `Policy` block, run with no operator policy, behaves exactly
 
 Policy uses the official Dogwood Python package, `dogwood-aws`, which ships with Tactus, runs locally and needs no AWS account.
 
+::band{tone="muted"}
+## Policy on every host {#hosts}
+
+The runtime enforces policy wherever the procedure runs: on your machine, as an [AWS Lambda durable function](/durable-lambda/), and on [Amazon Bedrock AgentCore](/agentcore/). The history that rules look at is saved with the run and restored when it resumes, so a daily limit still counts what happened before a pause that lasted hours. On AgentCore, AgentCore Policy can add a second operator layer at a Gateway, and both must allow. Tactus policy is not an operating system firewall; see [which controls each layer covers](/agentcore/#controls). Reactive procedures add the `event.receive`, `timer.fire` and `outbox.send` actions, described in [Reactive procedures](/reactive-procedures/#policy).
+
 ::band
 ## Read the full reference {#reference}
 

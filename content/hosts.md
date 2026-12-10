@@ -1,6 +1,6 @@
 ---
 title: Hosts - run the same procedure anywhere
-description: One .tac file runs unchanged on your machine, on plain AWS Lambda, as a Lambda durable function, or on Amazon Bedrock AgentCore, which is the default AWS host for agents. Durability and reactive agents are separate choices. A comparison of storage, policy and limits, with what is released and what is preview.
+description: One .tac file runs unchanged on your machine, on plain AWS Lambda, as a Lambda durable function, or on Amazon Bedrock AgentCore, which is the default AWS host for agents. Durability and reactive agents are separate choices. A comparison of storage, policy and limits, with what is released and what has run on real AWS.
 type: page
 ---
 ::band{size="hero" eyebrow="Hosts"}
@@ -75,20 +75,18 @@ Two differences live in the host, not in your procedure:
 - **A waiting AgentCore run holds no connection.** Each invocation returns an outcome, and the caller, a schedule or another run invokes the session again.
 
 ::band
-## What is released and what is preview {#status}
+## What is released {#status}
 
-These host adapters are new. This table says what is real today, so you can plan around it.
+All four host pieces below ship in Tactus 0.55.0 (`pip install "tactus[aws-durable]"` or `"tactus[agentcore]"`). The table says what has been run on real AWS, so you can plan around it.
 
 | Part | State | Where |
 | --- | --- | --- |
 | Local runs, policy, the Docker sandbox | Released | [Policy](/policy/), [Sandboxing](/sandboxing/) |
-| Durable Lambda adapter, approvals, timed waits, children, policy across pauses | Preview. Open pull request [#145](https://github.com/AnthusAI/Tactus/pull/145). The example stack was run on real AWS in us-east-2 on 9 December 2026: deploy, invoke through the `live` alias, approval through the endpoint, the timed wait and the callback timeout. Executions that last for days have not been run. | [Durable Lambda](/durable-lambda/) |
-| Reactive agents from short runs: sessions, `ShortRunHost`, the Lambda handler, `deploy --short-run-session` | Preview. New, and the example runs without a model under `--mock`. This site does not list the plain Lambda or AgentCore short-run paths as verified on real AWS. | [Reactive agents](/reactive-agents/) |
-| Reactive procedures (the always-on option), local | Preview. Open pull request [#144](https://github.com/AnthusAI/Tactus/pull/144). | [Reactive procedures](/reactive-procedures/) |
-| Reactive procedures on Lambda (one long-lived durable execution) | Preview. Open pull request [#146](https://github.com/AnthusAI/Tactus/pull/146); runs locally against a fake table, not yet on real AWS. | [Reactive procedures](/reactive-procedures/#lambda) |
-| AgentCore adapter | Preview. Draft pull request [#148](https://github.com/AnthusAI/Tactus/pull/148). Run and torn down on real AWS in us-east-2 on 9 and 10 December 2026. | [AgentCore](/agentcore/) |
-
-Preview means the design and the behaviour on these pages are what the pull requests implement, and details can change before they merge into a release.
+| Durable Lambda adapter, approvals, timed waits, children, policy across pauses | Released in 0.55.0. The example stack was deployed to real AWS (us-east-2): deploy, invoke, approval, timed wait and callback timeout worked. Executions that last for days have not been run. | [Durable Lambda](/durable-lambda/) |
+| Reactive agents from short runs: sessions, `ShortRunHost`, the Lambda handler, `deploy --short-run-session` | Released in 0.55.0. The example runs without a model under `--mock`. This site does not list the plain Lambda or AgentCore short-run paths as verified on real AWS. | [Reactive agents](/reactive-agents/) |
+| Reactive procedures (the always-on option), local | Released in 0.55.0. | [Reactive procedures](/reactive-procedures/) |
+| Reactive procedures on Lambda (one long-lived durable execution) | Released in 0.55.0. The example stack ran on real AWS, including policy denials at dispatch time. | [Reactive procedures](/reactive-procedures/#lambda) |
+| AgentCore adapter | Released in 0.55.0 as `tactus[agentcore]`. Run and torn down on real AWS in us-east-2. | [AgentCore](/agentcore/) |
 
 ::band{tone="muted"}
 ## Policy and the network on every host {#policy}

@@ -12,8 +12,8 @@ Durability is about **one run pausing and resuming**. It is not what makes an ag
 
 ::button{href="#deploy" label="Deploy it" size="lg"}
 
-:::callout{kind="warning" title="Preview"}
-The adapter is in open pull request [#145](https://github.com/AnthusAI/Tactus/pull/145). The example stack was run on real AWS in us-east-2 on 9 December 2026: deploy, invoke through the `live` alias, approval through the endpoint, the timed wait and the callback timeout all worked, and the drafting step with a real model ran once and was not repeated on replay. Executions that last for days have not been run. See [all hosts](/hosts/#status).
+:::callout{kind="info" title="Released in 0.55.0"}
+The durable Lambda adapter ships in Tactus 0.55.0 as `tactus[aws-durable]`. The example stack was deployed to real AWS (us-east-2, December 2026): deploy, invoke, approval, the timed wait and the callback timeout all worked. See [all hosts](/hosts/#status).
 :::
 
 ::band

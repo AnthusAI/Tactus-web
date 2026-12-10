@@ -120,7 +120,7 @@ Mock agents in CI (deterministic):
   tactus test file.tac --mock
 
 ================================================================================
-HOSTS (PREVIEW)
+HOSTS (RELEASED IN 0.55.0)
 ================================================================================
 
 The same .tac file runs unchanged locally, on plain AWS Lambda, as an AWS
@@ -154,7 +154,7 @@ Host, durability and reactive agents are three separate choices:
   Policy decides only at a Gateway and is an extra operator layer; both must
   allow. Tactus policy is not an operating system firewall; on AgentCore the
   network boundary is the runtime network mode.
-- These adapters are preview (open pull requests in AnthusAI/Tactus). Do not
+- These adapters are released in Tactus 0.55.0. Do not
   describe Tactus itself as alpha: it is production-proven.
 - Pages: /choosing-a-host/, /reactive-agents/, /hosts/, /agentcore/,
   /durable-lambda/, /reactive-procedures/

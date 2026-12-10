@@ -14,14 +14,14 @@ A normal procedure runs once, returns, and exits. A **reactive procedure** stays
 
 ::button{href="#example" label="See a whole one" size="lg"}
 
-:::callout{kind="warning" title="Preview"}
-Reactive procedures are in open pull request [#144](https://github.com/AnthusAI/Tactus/pull/144), and running them on Lambda is in [#146](https://github.com/AnthusAI/Tactus/pull/146). The Lambda half runs locally against a fake table and has not run on real AWS yet. See [all hosts](/hosts/#status).
+:::callout{kind="info" title="Released in 0.55.0"}
+Reactive procedures ship in Tactus 0.55.0, locally and on Lambda durable functions. The Lambda host and its example stack have run on real AWS. See [all hosts](/hosts/#status).
 :::
 
 ::band
 ## The example in one file {#example}
 
-This refund-reply procedure answers refund emails, escalates urgent senders, archives everything else, sends a digest of the archive every morning and raises an alarm if the mail feed goes quiet. The full file, with its specifications, is [`examples/86-reactive-refund-desk.tac`](https://github.com/AnthusAI/Tactus/blob/claude/project-thread-lrlxba/examples/86-reactive-refund-desk.tac).
+This refund-reply procedure answers refund emails, escalates urgent senders, archives everything else, sends a digest of the archive every morning and raises an alarm if the mail feed goes quiet. The full file, with its specifications, is [`examples/86-reactive-refund-desk.tac`](https://github.com/AnthusAI/Tactus/blob/main/examples/86-reactive-refund-desk.tac).
 
 ```lua
 Inbox {

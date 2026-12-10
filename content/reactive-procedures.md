@@ -1,10 +1,14 @@
 ---
-title: Reactive procedures - event-driven agents that stay running
-description: A reactive procedure waits for events, timers and silence, runs the rule that matches, and replies through a paced, policy-checked outbox. Run it locally or as one long-lived Lambda durable execution, from the same .tac file. Rules, front doors, policy and testing.
+title: Reactive procedures - the always-on option for event-driven agents
+description: Most reactive agents are better built from short runs. A reactive procedure is the other option, one process that stays running and runs On.event, On.timer and On.silence rules through a paced, policy-checked outbox. Run it locally or as one long-lived Lambda durable execution.
 type: page
 ---
-::band{size="hero" eyebrow="Event-driven"}
+::band{size="hero" eyebrow="The always-on option"}
 # Reactive procedures
+
+:::callout{kind="note" title="Most reactive agents are better built from short runs"}
+A reactive agent can be built from short runs: one ordinary run per event, sharing a saved session. That needs no process that stays up, works on every host and is the recommended design. See [Reactive agents from short runs](/reactive-agents/). This page covers the always-on option, a **reactive procedure**: one process that stays up and runs `On.event`, `On.timer` and `On.silence` rules. Choose it when you run and watch the process yourself, or when you want rules that can be inspected, dry-run and tested without a model. [Choosing a host](/choosing-a-host/) compares the options.
+:::
 
 A normal procedure runs once, returns, and exits. A **reactive procedure** stays running. It waits for events (an email arrives, a webhook fires, a clock reaches 08:00), decides which of its rules the event matches, runs that rule's handler, and goes back to waiting. Replies leave through an outbox that paces them and asks the [policy](/policy/) before every send. It suits an agent that works a support inbox for months.
 
@@ -222,4 +226,6 @@ SQS + EventBridge --> forwarder Lambda --(1) put event--> DynamoDB inbox table
 
 **Ceilings.** AWS limits one durable execution to 30,000 operations, 100 MB and 1,000 pauses. Plan on roughly ten thousand events or five hundred pauses per execution. Rolling over into a successor execution before the ceiling is future work. Until then, an execution that reaches a ceiling fails and an operator starts a new one on the same inbox. Reactive procedures on AgentCore are not available yet.
 
-See [Durable Lambda](/durable-lambda/) and [all hosts](/hosts/).
+Running as a durable function here is a choice of host for an always-on process. It is separate from durability for a single run that pauses, which is described on [Durable Lambda](/durable-lambda/). If you want an agent on AWS that answers events without a long-lived execution, see [reactive agents on AgentCore](/reactive-agents/#agentcore) and [on plain Lambda](/reactive-agents/#plain-lambda).
+
+See [Choosing a host](/choosing-a-host/), [Durable Lambda](/durable-lambda/) and [all hosts](/hosts/).

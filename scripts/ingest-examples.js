@@ -15,6 +15,10 @@
 const fs = require("fs-extra")
 const path = require("path")
 const { execSync } = require("child_process")
+const {
+  hasSpecificationsBlock,
+  hasEvaluationsBlock,
+} = require("./detect-example-features")
 
 // Configuration
 const EXAMPLES_DIR = process.env.EXAMPLES_DIR
@@ -160,8 +164,8 @@ function parseExampleMetadata(
 
   if (fs.existsSync(tacPath)) {
     code = fs.readFileSync(tacPath, "utf-8")
-    hasSpecs = code.includes("Specification([[")
-    hasEvals = code.includes("Evaluation([[")
+    hasSpecs = hasSpecificationsBlock(code)
+    hasEvals = hasEvaluationsBlock(code)
   }
 
   // Try to extract description from chapter README

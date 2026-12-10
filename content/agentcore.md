@@ -8,6 +8,8 @@ type: page
 
 A Tactus procedure can run on [AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html) with no change to the `.tac` file. Each runtime session is one run. Its saved steps and policy history live in [AgentCore Memory](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html), so a run that waits for a person, a timer or other runs can release its compute and continue later.
 
+**AgentCore is the default AWS host for agent procedures.** Agents spend most of their time waiting on a model or a tool, and AgentCore does not bill CPU during that wait. A session can run for up to eight hours, and Memory, a Gateway with policy, and identity come with the service. It also suits [reactive agents built from short runs](/reactive-agents/), where each invocation of a session is one run. Use a [durable function](/durable-lambda/) for workflows with long pauses, and plain Lambda for light event handlers with native triggers. See [Choosing a host](/choosing-a-host/).
+
 ::button{href="#deploy" label="Deploy it" size="lg"}
 
 :::callout{kind="warning" title="Preview"}
@@ -47,6 +49,8 @@ tactus agentcore destroy
 | `destroy` | Deletes the runtime, memory and uploaded code. Safe to run twice. |
 
 `--arch` is `arm64` (the default, about 15% cheaper per hour) or `x86_64`; it cannot change after the runtime is created. `--env NAME` copies a variable such as a model key from your shell into the runtime without printing it or writing it to the deployment record. The runtime's code directory is read-only, so a procedure that writes files must write under `/tmp`.
+
+Add `--short-run-session` to `deploy` to run a reactive agent from short runs. Every invocation of a runtime session then becomes one short run, and the session keeps its `State`, conversation history and policy history between invocations in AgentCore Memory. It sets `TACTUS_SHORT_RUN_SESSION=true` in the runtime's environment, and `TACTUS_SAVED_HISTORY_MESSAGE_LIMIT` (default 100) bounds the saved messages per agent. The runtime session id is the agent's identity, so give each agent a long, stable id. The walk-through, with the example and the clock ticks, is [Reactive agents from short runs](/reactive-agents/#agentcore).
 
 ## Invoke and resume {#invoke}
 
@@ -138,7 +142,7 @@ All in one account in us-east-2, through the least-privilege deployer role, with
 | Lua `io`, `os.execute`, `require("socket")` | Not available. |
 | The runtime role reading another memory | Denied by IAM. |
 
-**Not verified yet:** a session busy for more than 15 minutes (`/ping` handling), what the AgentCore Policy decision log contains, what a session receives under the IAM agent identity preview, a real bill, and reactive (event-driven) procedures on AgentCore. A run whose host is lost mid-step repeats that step.
+**Not verified yet:** a session busy for more than 15 minutes (`/ping` handling), what the AgentCore Policy decision log contains, what a session receives under the IAM agent identity preview, a real bill, `--short-run-session` agents, and always-on [reactive procedures](/reactive-procedures/) on AgentCore. A run whose host is lost mid-step repeats that step.
 
 ## Limits {#limits}
 
@@ -156,4 +160,4 @@ Every saved step writes a snapshot, so Memory events grow with the number of ste
 
 AgentCore bills per second from when the session is ready, does not bill CPU while it waits on I/O such as a model call, and reclaims memory after 120 seconds idle. Lambda bills the whole duration of a running step, and durable functions add a charge per operation. For a ten-minute run with 30 seconds of CPU and the rest spent waiting on a model, with 2 GB on Arm64, the arithmetic at us-east-1 rates read on 9 December 2026 comes to about $0.0067 on AgentCore against about $0.016 on durable Lambda. That is an illustration, not a measured bill; check the [AgentCore](https://aws.amazon.com/bedrock/agentcore/pricing/) and [Lambda](https://aws.amazon.com/lambda/pricing/) pricing pages before you budget. A run that waits a day for a person costs close to nothing on either.
 
-See [all hosts compared](/hosts/).
+See [Choosing a host](/choosing-a-host/) for the decision path, [Reactive agents from short runs](/reactive-agents/) for building an event-driven agent on AgentCore, and [all hosts compared](/hosts/).

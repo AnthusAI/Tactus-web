@@ -123,11 +123,32 @@ Mock agents in CI (deterministic):
 HOSTS (PREVIEW)
 ================================================================================
 
-The same .tac file runs unchanged locally, as an AWS Lambda durable function,
-and on Amazon Bedrock AgentCore. Only the host adapter differs: where saved
-steps live, how a waiting run continues, how events arrive. There is no AWS
-primitive or import in a .tac file. AWS hosts are optional extras
-(tactus[aws-durable], tactus[agentcore]); base Tactus never imports AWS.
+The same .tac file runs unchanged locally, on plain AWS Lambda, as an AWS
+Lambda durable function, and on Amazon Bedrock AgentCore. Only the host
+adapter differs: where saved steps live, how a waiting run continues, how
+events arrive. There is no AWS primitive or import in a .tac file. AWS hosts
+are optional extras (tactus[aws-durable], tactus[agentcore]); base Tactus
+never imports AWS.
+
+Host, durability and reactive agents are three separate choices:
+
+- Host: where the procedure runs. On AWS, AgentCore is the default host for
+  agent procedures (no CPU billing while the agent waits on a model, sessions
+  up to 8 hours, Memory, Gateway with policy, identity). Plain Lambda is for
+  light event handlers with native triggers (SQS, S3, DynamoDB) and very short
+  cold starts. Lambda durable functions are for workflows with long pauses.
+- Durability: one run pausing and resuming (Human.*, Procedure.defer,
+  Procedure.await_children). It is not what makes an agent reactive.
+- Reactive agent: an agent that answers events over time. Build it from short
+  runs: each event starts one ordinary run that loads the saved session
+  (State, conversation history, policy history), handles the event, saves and
+  exits. A scheduler sends clock ticks (an input with kind = "tick") and a
+  lock or queue serializes events per session. Run it with
+  tactus run --session NAME, with tactus agentcore deploy --short-run-session,
+  or on plain Lambda with tactus.session.lambda_handler.handler.
+- Reactive procedure: the optional always-on design, Procedure { mode =
+  "reactive" } with On.event, On.timer, On.silence and Outbox. Use it for a
+  process you run and watch yourself. Most reactive agents do not need it.
 
 - Dogwood policy is enforced in the Tactus runtime on every host. AgentCore
   Policy decides only at a Gateway and is an extra operator layer; both must
@@ -135,4 +156,5 @@ primitive or import in a .tac file. AWS hosts are optional extras
   network boundary is the runtime network mode.
 - These adapters are preview (open pull requests in AnthusAI/Tactus). Do not
   describe Tactus itself as alpha: it is production-proven.
-- Pages: /hosts/, /durable-lambda/, /agentcore/, /reactive-procedures/
+- Pages: /choosing-a-host/, /reactive-agents/, /hosts/, /agentcore/,
+  /durable-lambda/, /reactive-procedures/

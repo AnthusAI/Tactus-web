@@ -8,6 +8,8 @@ type: page
 
 A procedure that waits for a person, waits for a date, or simply runs for a long time can run as an [AWS Lambda durable function](https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html). You do not change the procedure. Finished steps are saved, so when the function pauses and later resumes, they are not run again. While it waits, no compute is billed.
 
+Durability is about **one run pausing and resuming**. It is not what makes an agent reactive. An agent that answers events over time is usually built from [short runs](/reactive-agents/) instead, with no function that stays alive. Choose a durable function when a step must stop partway through, keep its local context, and continue days later. On AWS, [AgentCore](/agentcore/) is the default host for agent procedures, and plain Lambda suits light event handlers; [Choosing a host](/choosing-a-host/) says when each fits.
+
 ::button{href="#deploy" label="Deploy it" size="lg"}
 
 :::callout{kind="warning" title="Preview"}
@@ -149,6 +151,8 @@ Tactus does not yet roll a run over into a new execution when it reaches a limit
 ::band
 ## Next {#next}
 
-- [Reactive procedures](/reactive-procedures/): a procedure that never returns, as one long-lived durable execution
-- [AgentCore](/agentcore/): the same procedure on another host
+- [Choosing a host](/choosing-a-host/): host, durability and reactive agents are three separate questions
+- [Reactive agents from short runs](/reactive-agents/): the usual way to build an agent that answers events, where a single event's run can itself be durable
+- [AgentCore](/agentcore/): the default AWS host for agent procedures, and the same procedure on another host
+- [Reactive procedures](/reactive-procedures/): the always-on option, which can run as one long-lived durable execution
 - [All hosts compared](/hosts/)

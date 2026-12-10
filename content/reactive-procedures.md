@@ -1,23 +1,27 @@
 ---
-title: Reactive procedures - event-driven agents that stay running
-description: A reactive procedure waits for events, timers and silence, runs the rule that matches, and replies through a paced, policy-checked outbox. Run it locally or as one long-lived Lambda durable execution, from the same .tac file. Rules, front doors, policy and testing.
+title: Reactive procedures - the always-on option for event-driven agents
+description: Most reactive agents are better built from short runs. A reactive procedure is the other option, one process that stays running and runs On.event, On.timer and On.silence rules through a paced, policy-checked outbox. Run it locally or as one long-lived Lambda durable execution.
 type: page
 ---
-::band{size="hero" eyebrow="Event-driven"}
+::band{size="hero" eyebrow="The always-on option"}
 # Reactive procedures
+
+:::callout{kind="note" title="Most reactive agents are better built from short runs"}
+A reactive agent can be built from short runs: one ordinary run per event, sharing a saved session. That needs no process that stays up, works on every host and is the recommended design. See [Reactive agents from short runs](/reactive-agents/). This page covers the always-on option, a **reactive procedure**: one process that stays up and runs `On.event`, `On.timer` and `On.silence` rules. Choose it when you run and watch the process yourself, or when you want rules that can be inspected, dry-run and tested without a model. [Choosing a host](/choosing-a-host/) compares the options.
+:::
 
 A normal procedure runs once, returns, and exits. A **reactive procedure** stays running. It waits for events (an email arrives, a webhook fires, a clock reaches 08:00), decides which of its rules the event matches, runs that rule's handler, and goes back to waiting. Replies leave through an outbox that paces them and asks the [policy](/policy/) before every send. It suits an agent that works a support inbox for months.
 
 ::button{href="#example" label="See a whole one" size="lg"}
 
-:::callout{kind="warning" title="Preview"}
-Reactive procedures are in open pull request [#144](https://github.com/AnthusAI/Tactus/pull/144), and running them on Lambda is in [#146](https://github.com/AnthusAI/Tactus/pull/146). The Lambda half runs locally against a fake table and has not run on real AWS yet. See [all hosts](/hosts/#status).
+:::callout{kind="info" title="Released in 0.55.0"}
+Reactive procedures ship in Tactus 0.55.0, locally and on Lambda durable functions. The Lambda host and its example stack have run on real AWS. See [all hosts](/hosts/#status).
 :::
 
 ::band
 ## The example in one file {#example}
 
-This refund-reply procedure answers refund emails, escalates urgent senders, archives everything else, sends a digest of the archive every morning and raises an alarm if the mail feed goes quiet. The full file, with its specifications, is [`examples/86-reactive-refund-desk.tac`](https://github.com/AnthusAI/Tactus/blob/claude/project-thread-lrlxba/examples/86-reactive-refund-desk.tac).
+This refund-reply procedure answers refund emails, escalates urgent senders, archives everything else, sends a digest of the archive every morning and raises an alarm if the mail feed goes quiet. The full file, with its specifications, is [`examples/86-reactive-refund-desk.tac`](https://github.com/AnthusAI/Tactus/blob/main/examples/86-reactive-refund-desk.tac).
 
 ```lua
 Inbox {
@@ -222,4 +226,6 @@ SQS + EventBridge --> forwarder Lambda --(1) put event--> DynamoDB inbox table
 
 **Ceilings.** AWS limits one durable execution to 30,000 operations, 100 MB and 1,000 pauses. Plan on roughly ten thousand events or five hundred pauses per execution. Rolling over into a successor execution before the ceiling is future work. Until then, an execution that reaches a ceiling fails and an operator starts a new one on the same inbox. Reactive procedures on AgentCore are not available yet.
 
-See [Durable Lambda](/durable-lambda/) and [all hosts](/hosts/).
+Running as a durable function here is a choice of host for an always-on process. It is separate from durability for a single run that pauses, which is described on [Durable Lambda](/durable-lambda/). If you want an agent on AWS that answers events without a long-lived execution, see [reactive agents on AgentCore](/reactive-agents/#agentcore) and [on plain Lambda](/reactive-agents/#plain-lambda).
+
+See [Choosing a host](/choosing-a-host/), [Durable Lambda](/durable-lambda/) and [all hosts](/hosts/).

@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import shutil
+import subprocess
 
 from publication.authored import authored_files, build_time_text, fill_placeholders
 from publication.build import public_url, stage_content
@@ -340,6 +341,17 @@ class RenderedSiteTest(unittest.TestCase):
             sitemap = (output / "sitemap.xml").read_text(encoding="utf-8")
             self.assertIn("https://tactus.anth.us/stdlib/web/", sitemap)
             self.assertIn("https://tactus.anth.us/examples/getting-started/hello-world/", sitemap)
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class ExampleFeatureDetectionTest(unittest.TestCase):
+    def test_the_ingestion_script_detects_singular_and_plural_blocks(self):
+        completed = subprocess.run(
+            ["node", "--test", str(REPOSITORY_ROOT / "scripts" / "detect-example-features.test.js")],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
 
 
 if __name__ == "__main__":

@@ -113,16 +113,24 @@
         "label": "Hosts",
         "children": [
           {
+            "label": "Choosing a Host",
+            "href": "/choosing-a-host/"
+          },
+          {
             "label": "Hosts Compared",
             "href": "/hosts/"
           },
           {
-            "label": "Durable Lambda",
-            "href": "/durable-lambda/"
+            "label": "Reactive Agents",
+            "href": "/reactive-agents/"
           },
           {
             "label": "AgentCore",
             "href": "/agentcore/"
+          },
+          {
+            "label": "Durable Lambda",
+            "href": "/durable-lambda/"
           },
           {
             "label": "Reactive Procedures",

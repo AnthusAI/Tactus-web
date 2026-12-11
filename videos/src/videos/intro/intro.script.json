@@ -776,7 +776,7 @@
       "id": "sandboxing",
       "title": "Sandboxing",
       "startSec": 311.56999999999994,
-      "endSec": 363.2699999999999,
+      "endSec": 362.1699999999999,
       "layers": [
         {
           "id": "background",
@@ -831,7 +831,7 @@
           "id": "sandboxing",
           "label": "Sandboxing",
           "startSec": 311.56999999999994,
-          "endSec": 363.2699999999999,
+          "endSec": 362.1699999999999,
           "text": "We know AI models make mistakes. Maybe your agent writes buggy tool code. Or maybe an attacker uses a prompt injection to hijack the agent and try something malicious. You want agents that can write files and run programs—they need to be powerful and useful. But you don't want them reaching out to the network or deleting files on your server. Tactus runs agent code in a restricted Lua sandbox inside a container. The agent can do real work, but it can't vandalize your system or phone home to some attacker's website. The other risk is credentials. Your procedure might need keys to call third-party services, but you don't want the agent to see them. Tactus keeps secrets outside the container in a separate process. Even if something goes wrong, there's nothing for the agent to steal.",
           "segments": [
             {
@@ -861,19 +861,19 @@
             {
               "type": "tts",
               "startSec": 333.6699999999999,
-              "endSec": 346.9699999999999,
+              "endSec": 345.8699999999999,
               "text": "Tactus runs agent code in a restricted Lua sandbox inside a container. The agent can do real work, but it can't vandalize your system or phone home to some attacker's website."
             },
             {
               "type": "pause",
-              "startSec": 346.9699999999999,
-              "endSec": 347.4699999999999,
+              "startSec": 345.8699999999999,
+              "endSec": 346.3699999999999,
               "durationSec": 0.5
             },
             {
               "type": "tts",
-              "startSec": 347.4699999999999,
-              "endSec": 363.2699999999999,
+              "startSec": 346.3699999999999,
+              "endSec": 362.1699999999999,
               "text": "The other risk is credentials. Your procedure might need keys to call third-party services, but you don't want the agent to see them. Tactus keeps secrets outside the container in a separate process. Even if something goes wrong, there's nothing for the agent to steal."
             }
           ],
@@ -884,8 +884,8 @@
     {
       "id": "nutshell",
       "title": "Tactus in a Nutshell",
-      "startSec": 363.7699999999999,
-      "endSec": 381.56999999999994,
+      "startSec": 362.6699999999999,
+      "endSec": 380.4699999999999,
       "layers": [
         {
           "id": "background",
@@ -896,7 +896,7 @@
               "type": "Background",
               "props": {
                 "color": "#fdfdfd",
-                "sceneStartSec": 360.2699999999999
+                "sceneStartSec": 359.1699999999999
               }
             }
           ]
@@ -912,7 +912,7 @@
                 "text": "Tactus in a Nutshell",
                 "x": 960,
                 "y": 150,
-                "sceneStartSec": 360.2699999999999
+                "sceneStartSec": 359.1699999999999
               }
             }
           ]
@@ -925,7 +925,7 @@
               "id": "nutshell-content-0",
               "type": "NutshellContent",
               "props": {
-                "sceneStartSec": 360.2699999999999
+                "sceneStartSec": 359.1699999999999
               }
             }
           ]
@@ -935,26 +935,26 @@
         {
           "id": "nutshell",
           "label": "Nutshell",
-          "startSec": 363.7699999999999,
-          "endSec": 381.56999999999994,
+          "startSec": 362.6699999999999,
+          "endSec": 380.4699999999999,
           "text": "In a nutshell, Tactus is a high-level agent programming model, with default-on sandboxing and container isolation, capability and context control, human-in-the-loop gates, and durable checkpoints so long-running workflows can pause, resume, and be audited safely.",
           "segments": [
             {
               "type": "pause",
-              "startSec": 363.7699999999999,
-              "endSec": 364.9699999999999,
+              "startSec": 362.6699999999999,
+              "endSec": 363.8699999999999,
               "durationSec": 1.2
             },
             {
               "type": "tts",
-              "startSec": 364.9699999999999,
-              "endSec": 381.2199999999999,
+              "startSec": 363.8699999999999,
+              "endSec": 380.1199999999999,
               "text": "In a nutshell, Tactus is a high-level agent programming model, with default-on sandboxing and container isolation, capability and context control, human-in-the-loop gates, and durable checkpoints so long-running workflows can pause, resume, and be audited safely."
             },
             {
               "type": "pause",
-              "startSec": 381.2199999999999,
-              "endSec": 381.56999999999994,
+              "startSec": 380.1199999999999,
+              "endSec": 380.4699999999999,
               "durationSec": 0.35
             }
           ],
@@ -965,8 +965,8 @@
     {
       "id": "cta",
       "title": "Get Started",
-      "startSec": 382.06999999999994,
-      "endSec": 389.46999999999997,
+      "startSec": 380.9699999999999,
+      "endSec": 388.36999999999995,
       "layers": [
         {
           "id": "background",
@@ -977,7 +977,7 @@
               "type": "Background",
               "props": {
                 "color": "#fdfdfd",
-                "sceneStartSec": 378.06999999999994
+                "sceneStartSec": 376.9699999999999
               }
             }
           ]
@@ -990,7 +990,7 @@
               "id": "end-scene-0",
               "type": "EndScene",
               "props": {
-                "sceneStartSec": 378.06999999999994
+                "sceneStartSec": 376.9699999999999
               }
             }
           ]
@@ -1000,20 +1000,20 @@
         {
           "id": "cta",
           "label": "CTA",
-          "startSec": 382.06999999999994,
-          "endSec": 389.46999999999997,
+          "startSec": 380.9699999999999,
+          "endSec": 388.36999999999995,
           "text": "Ready to try it? Visit the Tactus website to download the IDE and run your first procedure.",
           "segments": [
             {
               "type": "tts",
-              "startSec": 382.06999999999994,
-              "endSec": 389.11999999999995,
+              "startSec": 380.9699999999999,
+              "endSec": 388.0199999999999,
               "text": "Ready to try it? Visit the Tactus website to download the IDE and run your first procedure."
             },
             {
               "type": "pause",
-              "startSec": 389.11999999999995,
-              "endSec": 389.46999999999997,
+              "startSec": 388.0199999999999,
+              "endSec": 388.36999999999995,
               "durationSec": 0.35
             }
           ],
@@ -1147,13 +1147,13 @@
       "kind": "scene",
       "sceneId": "sandboxing",
       "startSec": 311.56999999999994,
-      "endSec": 363.2699999999999
+      "endSec": 362.1699999999999
     },
     {
       "kind": "transition",
       "id": "intro-push-7",
-      "startSec": 363.2699999999999,
-      "endSec": 363.7699999999999,
+      "startSec": 362.1699999999999,
+      "endSec": 362.6699999999999,
       "effect": "slide",
       "ease": "power2.inOut",
       "props": {
@@ -1166,14 +1166,14 @@
     {
       "kind": "scene",
       "sceneId": "nutshell",
-      "startSec": 363.7699999999999,
-      "endSec": 381.56999999999994
+      "startSec": 362.6699999999999,
+      "endSec": 380.4699999999999
     },
     {
       "kind": "transition",
       "id": "intro-push-8",
-      "startSec": 381.56999999999994,
-      "endSec": 382.06999999999994,
+      "startSec": 380.4699999999999,
+      "endSec": 380.9699999999999,
       "effect": "slide",
       "ease": "power2.inOut",
       "props": {
@@ -1186,8 +1186,8 @@
     {
       "kind": "scene",
       "sceneId": "cta",
-      "startSec": 382.06999999999994,
-      "endSec": 389.46999999999997
+      "startSec": 380.9699999999999,
+      "endSec": 388.36999999999995
     }
   ],
   "posterTimeSec": 48,

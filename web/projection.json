@@ -81,6 +81,10 @@
           {
             "label": "Agent Primitive",
             "href": "/agent-primitive/"
+          },
+          {
+            "label": "Decisions",
+            "href": "/decisions/"
           }
         ]
       },

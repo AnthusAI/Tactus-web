@@ -15,7 +15,7 @@ The Agent primitive is a conversational, tool-using runtime. Agents can plan, ca
 - **Tool use:** call APIs, query data, and stage side effects.
 - **Guardrails:** specs, evaluations, and human-in-the-loop checkpoints.
 
-If you just need repeatable predictions, use a Model. If you need a system that can think, adapt, and act, you want an Agent.
+If you just need repeatable predictions, use a Model. If you need a calibrated yes or no, category or rating to gate what happens next, use a [Decision](/decisions/). If you need a system that can think, adapt, and act, you want an Agent.
 
 ## Declare the agent
 

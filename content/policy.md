@@ -19,6 +19,7 @@ The runtime checks:
 
 - every tool call and MCP tool call an agent makes
 - every model call, before the provider is contacted
+- every [decision](/decisions/), before the provider is contacted
 - every sub-procedure call
 - every interaction with a person (`Human.approve` and the rest)
 - what procedure code does through Tactus: reading and writing files, searching the web, using a `Model`, calling host functions
@@ -164,6 +165,7 @@ Every action has a name in the `Tactus` namespace and belongs to a group, so one
 | an agent calls a tool | `Tactus::Action::"send_email"` (the tool's name) | `"Tool"` |
 | an agent calls an MCP tool | `Tactus::Action::"filesystem_read_file"` | `"McpTool"`, `"mcp.<server>"` |
 | an agent calls its model | `Tactus::Action::"model.call"` | `"Model"` |
+| procedure code asks a [decision](/decisions/) | `Tactus::Action::"reply_check"` (the decision's name) | `"Decision"`, `"Model"` |
 | procedure code calls a sub-procedure | `Tactus::Action::"procedure.call"` | `"Procedure"` |
 | procedure code asks a person | `Tactus::Action::"human.approve"`, `"human.input"`, `"human.review"` and the rest | `"Human"` |
 | procedure code reads or writes a file | `"file.read"`, `"file.write"` | `"File"` |
@@ -260,6 +262,20 @@ On an AWS Lambda durable function, a paused execution is pinned to the function 
 
 On AgentCore the same thing happens to a warm session: after `tactus agentcore update` it keeps the old code and policy for up to 15 minutes, so run `tactus agentcore stop-session` for each active session. See [AgentCore](/agentcore/).
 :::
+
+### Rules that require a decision's answer {#decisions}
+
+A [`Decision`](/decisions/) asks a decision model closed questions and returns calibrated answers. Each `Decision` is an action named after it, in the groups `"Decision"` and `"Model"`, and the policy history records its answers (never its evidence). A rule can therefore allow an action only after a check passed:
+
+```
+@id("send_only_after_a_passed_check")
+forbid (principal, action == Tactus::Action::"send_reply", resource)
+unless temporal {
+    formerly within 5m Tactus::Action::"reply_check"::response{ output.safe_to_send.verdict: "yes" }
+};
+```
+
+`send_reply` runs only if `reply_check` answered `safe_to_send` with the verdict `"yes"` in the last five minutes. An unsure answer is not a pass. See [Decisions: Policy](/decisions/#policy) for what is recorded and how to test it.
 
 ::band{tone="muted"}
 ## Operator policy {#operator}

@@ -23,10 +23,12 @@ The example [`85-durable-long-running.tac`](https://github.com/AnthusAI/Tactus/b
 
 ## Deploy {#deploy}
 
-The runtime is a direct-code deployment: a zip of Tactus and your procedure, no container. You need a bucket for the code, an execution role for the runtime and, only if the procedure defers or puts timeouts on `Human.*`, a scheduler role. The roles are least-privilege policies, each permission tested by removing it, in [`docs/agentcore-iam/`](https://github.com/AnthusAI/Tactus/tree/main/docs/agentcore-iam).
+The runtime is a direct-code deployment: a zip of Tactus and your procedure, no container. You need a bucket for the code (`deploy` does not create it), an execution role for the runtime and, only if the procedure defers or puts timeouts on `Human.*`, a scheduler role. The roles are least-privilege policies, each permission tested by removing it, in [`docs/agentcore-iam/`](https://github.com/AnthusAI/Tactus/tree/main/docs/agentcore-iam).
+
+The runtime role in short: its trust policy lets the service principal `bedrock-agentcore.amazonaws.com` assume it, limited by `aws:SourceAccount` (your account) and `aws:SourceArn` like `arn:aws:bedrock-agentcore:<region>:<account>:runtime/tactus_agentcore_*`. Its permissions are CloudWatch Logs writes, `bedrock-agentcore:CreateEvent` and `ListEvents` on the memory, `scheduler:CreateSchedule` and `iam:PassRole` on the scheduler role (only for timers), and `bedrock-agentcore:InvokeAgentRuntime` on its own runtimes. The JSON files in that folder are the exact documents.
 
 ```bash
-pip install "tactus[agentcore]"
+pip install "tactus[agentcore]>=0.55.0"
 
 tactus agentcore package examples/85-durable-long-running.tac --arch arm64 -o app.zip
 
@@ -44,11 +46,23 @@ tactus agentcore destroy
 | Command | What it does |
 | --- | --- |
 | `package` | Installs Tactus and its dependencies as wheels for the chosen architecture into a zip, adds your procedure under `procs/` and a `main.py`. About 90 to 100 MB. Nothing is compiled on your machine. |
-| `deploy` | Uploads the zip, creates an AgentCore Memory resource and the runtime, and waits until it is ready, which takes four to nine minutes (about 8.5 in the last measured deployment). Everything is named `tactus_agentcore_...` and tagged `purpose=tactus-agentcore`. The names cannot be changed, so find your resources by that tag. A failed deploy deletes what it created. |
+| `deploy` | Uploads the zip, creates an AgentCore Memory resource and the runtime, and waits until it is ready, which takes about eight minutes (the last measured deployment took 8.5). Everything is named `tactus_agentcore_...` and tagged `purpose=tactus-agentcore`. The names cannot be changed, so find your resources by that tag. A failed deploy deletes what it created. |
+| `update` | Uploads a new zip and points the existing runtime at it, keeping its memory, role and environment. Use it to change the procedure or add a `Policy` block. Sessions that are already warm keep the old code, see the warning below. |
+| `stop-session` | Ends a running session (`--session <id>`) so its next invocation starts on the current code. Run it for each active session after `update`. |
 | `invoke` | Sends a payload and prints the outcome. A new session id is made unless you pass `--session`. |
-| `destroy` | Deletes the runtime, memory and uploaded code. Safe to run twice: the second run finds no record file and reports that there is nothing to delete. |
+| `logs` | Prints the runtime's CloudWatch lines from the last `--since` minutes. `--policy` keeps only `[POLICY]` lines (denials and warnings) and `--session` keeps one session. |
+| `policy-history` | Prints a session's policy history from AgentCore Memory, oldest first. `--denied` keeps only denials. |
+| `destroy` | Deletes the runtime, memory and uploaded code. Safe to run twice: the second run finds no record file and reports that there is nothing to delete. The runtime's CloudWatch log groups are kept, so delete them yourself if you do not want them. |
 
 `--arch` is `arm64` (the default, about 15% cheaper per hour) or `x86_64`; it cannot change after the runtime is created. `--env NAME` copies a variable such as a model key from your shell into the runtime without printing it or writing it to the deployment record. The runtime's code directory is read-only, so a procedure that writes files must write under `/tmp`.
+
+:::callout{kind="warning" title="A warm session keeps its old code and old policy"}
+After `tactus agentcore update`, a session that is still warm (up to the runtime's idle timeout, 15 minutes by default) keeps running the old code and the old policy. In testing on AWS, a $250 refund went through on a warm session after the cap was tightened. Run `tactus agentcore stop-session --session <id>` for every active session after an update. A session's state, conversation and policy history are in AgentCore Memory, so stopping it loses nothing.
+:::
+
+:::callout{kind="note" title="Names that matter"}
+A session's memory is keyed by the procedure file name and the session id (`<file name>-<session id>`), so renaming the `.tac` file starts every session with empty memory. To keep the model key out of the runtime's configuration, store it in Secrets Manager and pass `--env TACTUS_MODEL_KEY_SECRET_ID` instead of `--env OPENAI_API_KEY`; the runtime role then needs `secretsmanager:GetSecretValue`. This option arrives in the release after 0.55.0.
+:::
 
 Add `--short-run-session` to `deploy` to run a reactive agent from short runs. Every invocation of a runtime session then becomes one short run, and the session keeps its `State`, conversation history and policy history between invocations in AgentCore Memory. It sets `TACTUS_SHORT_RUN_SESSION=true` in the runtime's environment, and `TACTUS_SAVED_HISTORY_MESSAGE_LIMIT` (default 100) bounds the saved messages per agent. The runtime session id is the agent's identity, so give each agent a long, stable id. The runtime also stamps the current time, in seconds, into the procedure input named by `TACTUS_CLOCK_INPUT_NAME` (default `now_epoch`) when an invocation does not carry one, so a scheduled tick needs no clock of its own. A tick is `tactus agentcore invoke '{"input": {"kind": "tick"}}' --session <id>`. In Memory the session is stored as `<procedure file name without .tac>-<runtime session id>`. The walk-through, with the example and the clock ticks, is [Reactive agents from short runs](/reactive-agents/#agentcore).
 

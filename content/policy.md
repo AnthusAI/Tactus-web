@@ -24,7 +24,7 @@ The runtime checks:
 - what procedure code does through Tactus: reading and writing files, searching the web, using a `Model`, calling host functions
 
 :::callout{kind="tip" title="No container required"}
-Most Tactus procedures run without Docker. Policy is enforced inside the Tactus runtime itself, so it works the same whether you run with the Docker sandbox, directly on your machine, or embedded in your own Python application. See [Sandboxing and the layer model](/sandboxing/) for how policy fits with the other layers.
+Most Tactus procedures run without Docker. From the command line, `tactus run` uses the Docker sandbox unless you pass `--no-sandbox`, and a procedure that embeds Tactus in Python does not need Docker at all. Policy is enforced inside the Tactus runtime itself, so it works the same whether you run with the Docker sandbox, directly on your machine, or embedded in your own Python application. See [Sandboxing and the layer model](/sandboxing/) for how policy fits with the other layers.
 :::
 
 Because every action is recorded, rules can depend on what already happened in the run: allow email only after a person approved it, cap how many emails go out in ten minutes, or forbid sending anything once a sensitive file was read.
@@ -256,7 +256,9 @@ A procedure can pause for a person, for child procedures, or until a scheduled t
 If the policy changes while a run is paused, the run refuses to resume rather than silently applying different rules. Pass `--accept-changed-policy` to resume under the new policy; Tactus warns about every recorded decision the new policy would have made differently.
 
 :::callout{kind="warning" title="Redeploying does not change a paused run"}
-On an AWS Lambda durable function, a paused execution is pinned to the function version that started it. If you redeploy a tighter policy while an execution waits for approval, it resumes on the old version with the old policy: in testing, a refund of 900 went through on a resumed run that the new cap denies. Stop or finish in-flight executions before you tighten a policy. See [Durable Lambda](/durable-lambda/#policy).
+On an AWS Lambda durable function, a paused execution is pinned to the function version that started it. If you redeploy a tighter policy while an execution waits for approval, it resumes on the old version with the old policy: in testing, a refund of 900 went through on a resumed run that the new cap denies. Stop or finish in-flight executions before you tighten a policy (`tactus durable runs` and `tactus durable stop-runs --older-than-alias`). See [Durable Lambda](/durable-lambda/#policy).
+
+On AgentCore the same thing happens to a warm session: after `tactus agentcore update` it keeps the old code and policy for up to 15 minutes, so run `tactus agentcore stop-session` for each active session. See [AgentCore](/agentcore/).
 :::
 
 ::band{tone="muted"}

@@ -147,7 +147,7 @@ No single technique solves everything. Guardrails work as **defense in depth**: 
 
 Tactus enforces least privilege across multiple dimensions, not just tool access. The runtime architecture ensures that agents operate with minimal capability at every level.
 
-Agents receive minimal toolsets (only what's needed for the task), curated context (relevant information, not everything), default network isolation (networkless by default), secretless execution via broker (credentials stay outside), and temporal gating of capabilities (tools available only when workflow stage requires them).
+Agents receive minimal toolsets (only what's needed for the task), curated context (relevant information, not everything), optional network isolation (`sandbox.network: none` in the Docker sandbox), secretless execution via broker (credentials stay outside), and per-turn tool sets (an agent gets only the tools a given step needs, and irreversible steps live in procedure code behind an approval).
 
 This is the difference between "the agent promised not to" and "the system made it structurally impossible."
 
@@ -194,7 +194,7 @@ Put simply: keep the monkey in the box — and keep sensitive information out of
 
 To make this practical, Tactus uses a **broker** boundary for privileged operations. The sandbox can request work, but the broker performs the work: model API calls and allowlisted host-side tools, with credentials and policy enforced outside the untrusted runtime.
 
-This is how you can keep the runtime container secretless and (by default) networkless — while still letting the system do real work. The broker becomes the narrow bridge between untrusted execution and the privileged world.
+This is how you can keep the runtime container secretless and, when you set `sandbox.network: none`, networkless — while still letting the system do real work. The default container network is `bridge`, so seal it for procedures you do not trust. The broker becomes the narrow bridge between untrusted execution and the privileged world.
 
 But containers answer only one security question: “what can it touch?” The other question is the one that matters most in real systems: “what can it steal?”
 
@@ -213,7 +213,7 @@ Without guardrails, you can only trust agents with narrow, read-only tools — o
 
 :::callout{kind="note" title="With layered guardrails, you can"}
 - Delegate real work and keep humans for the decisions that matter
-- Allow powerful tools safely, because usage is staged and audited
+- Allow powerful tools safely, because each step gets only the tools it needs and every action is decided by policy
 - Scale across many runs without cross-contamination
 - Operate workflows that pause for review and resume later
 - Build a safety story that isn’t “hope the prompt works”
@@ -221,13 +221,63 @@ Without guardrails, you can only trust agents with narrow, read-only tools — o
 
 ### A concrete example: meeting recap emails
 
-Consider a workflow that drafts and sends recap emails from meeting notes. Without guardrails, you either supervise every run or accept unacceptable risk. With staged tools + durable approvals, the agent does the work and a human only intervenes at the right moment.
+Consider a workflow that drafts and sends recap emails from meeting notes. Without guardrails, you either supervise every run or accept unacceptable risk. With separate agents for each step plus durable approvals, the agent does the work and a human only intervenes at the right moment.
 
 :::callout{kind="note" title="A safe delegation pattern"}
-- **Stage 1 (Draft):** read notes, format text — no side effects
-- **Stage 2 (Review):** durable approval with preview/diff
-- **Stage 3 (Send):** send tool becomes available only after approval
+- **Draft:** one agent reads the notes and writes the recap. It has no send tool, so there are no side effects
+- **Review:** the procedure calls `Human.approve`, a durable approval that pauses until a person answers
+- **Send:** a second agent holds the send tool, and the procedure reaches it only after approval
 :::
+
+Here is the pattern as a complete procedure. It validates with Tactus 0.56.0, and its two specifications pass under `tactus test --mock`: an approved recap is sent, and a rejected recap is never sent.
+
+```lua
+local done = require("tactus.tools.done")
+
+send_recap_email = Tool {
+    description = "Send the approved recap email",
+    input = {
+        to = field.string{required = true},
+        body = field.string{required = true}
+    },
+    function(arguments)
+        return "sent to " .. arguments.to
+    end
+}
+
+recap_drafter = Agent {
+    provider = "openai",
+    model = "gpt-6-luna",
+    system_prompt = "Read the meeting notes you are given and write a short recap email. Reply with the draft text only.",
+    tools = { done },
+}
+
+recap_sender = Agent {
+    provider = "openai",
+    model = "gpt-6-luna",
+    system_prompt = "Send the approved recap email with send_recap_email, then call done.",
+    tools = { send_recap_email, done },
+}
+
+Procedure {
+    input = {
+        meeting_notes = field.string{required = true},
+        recipient = field.string{required = true}
+    },
+    output = { sent = field.boolean{required = true} },
+    function(input)
+        local draft = recap_drafter({message = input.meeting_notes})
+        local approved = Human.approve("Send this recap to " .. input.recipient .. "?")
+        if not approved then
+            return { sent = false }
+        end
+        recap_sender({message = "Send this recap to " .. input.recipient .. ": " .. tostring(draft.output)})
+        return { sent = true }
+    end
+}
+```
+
+Add a `Policy` block or an operator policy to cap what the send tool may do, such as which recipients it may email. See [Policy](/policy/).
 
 This is the point: the agent doesn’t need to be “perfect.” The system needs to be engineered so that mistakes are contained before they become catastrophic.
 
@@ -253,6 +303,7 @@ Tactus makes them first-class — so you can build systems that are powerful *an
 
 If you want the deeper technical details, these chapters go into the implementation layers: threat modeling, sandboxing, and secretless execution.
 
+- [Trust model](/trust-model/), [Threat model summary](/threat-model/) and [When to use Tactus](/when-to-use-tactus/)
 - [Policy](/policy/) and [Sandboxing and the layer model](/sandboxing/)
 - [Learning Tactus](https://anthusai.github.io/Learning-Tactus/)
 - [Threat modeling + guardrails](https://anthusai.github.io/Learning-Tactus/chapters/12-threat-modeling-and-guardrails/)

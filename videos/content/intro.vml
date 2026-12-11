@@ -209,7 +209,7 @@
       <pause seconds="0.4s" />
       <voice>You want agents that can write files and run programs—they need to be powerful and useful. But you don't want them reaching out to the network or deleting files on your server.</voice>
       <pause seconds="0.5s" />
-      <voice>Tactus runs agent code in a restricted Lua sandbox inside a networkless container. The agent can do real work, but it can't vandalize your system or phone home to some attacker's website.</voice>
+      <voice>Tactus runs agent code in a restricted Lua sandbox inside a container. The agent can do real work, but it can't vandalize your system or phone home to some attacker's website.</voice>
       <pause seconds="0.5s" />
       <voice>The other risk is credentials. Your procedure might need keys to call third-party services, but you don't want the agent to see them. Tactus keeps secrets outside the container in a separate process. Even if something goes wrong, there's nothing for the agent to steal.</voice>
     </cue>

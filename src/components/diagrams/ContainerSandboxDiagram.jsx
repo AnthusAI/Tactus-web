@@ -85,7 +85,7 @@ const ContainerSandboxDiagram = ({ theme = "light", style, className }) => {
         }}
         viewBox={`0 0 ${width} ${height}`}
         role="img"
-        aria-label="Diagram showing Tactus architecture: Lua sandbox inside a networkless container, connecting to external APIs via a trusted broker that holds the secrets."
+        aria-label="Diagram showing Tactus architecture: Lua sandbox inside a container that can be sealed from the network, connecting to external APIs via a trusted broker that holds the secrets."
       >
         <defs>
           <marker
@@ -642,7 +642,7 @@ const ContainerSandboxDiagram = ({ theme = "light", style, className }) => {
       }}
       viewBox={`0 0 ${width} ${height}`}
       role="img"
-      aria-label="Diagram showing Tactus architecture: Lua sandbox inside a networkless container, connecting to external APIs via a trusted broker that holds the secrets."
+      aria-label="Diagram showing Tactus architecture: Lua sandbox inside a container that can be sealed from the network, connecting to external APIs via a trusted broker that holds the secrets."
     >
       <defs>
         <marker

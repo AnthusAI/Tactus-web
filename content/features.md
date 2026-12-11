@@ -91,22 +91,22 @@ local approved = Human.approve({
 
 Procedures always run in a Lua sandbox. For untrusted procedures, add a Docker container: keep the monkey in the box, and keep sensitive information out of the box.
 
-```lua
-agent = Agent {
-    model = "openai/gpt-4o",
-    -- Runs in an isolated container by default
-}
+```bash
+tactus run agent.tac
+tactus run agent.tac --no-sandbox
 ```
+
+`tactus run` uses the Docker container by default. `--no-sandbox` runs on the host, where the Lua sandbox and policy still apply but nothing contains code built to attack the runtime. See the [trust model](/trust-model/).
 
 {{icon wifi-off}}
 
-## Networkless by default
+## A sealed network, when you want one
 
-When you use the Docker sandbox, you can set **network: none**. This reduces the blast radius: the agent can’t download arbitrary code or exfiltrate data directly from inside the runtime environment.
+The Docker sandbox uses the `bridge` network unless you set `sandbox.network: none`. With the network sealed, the procedure can’t download arbitrary code or send data out directly from inside the container. Model calls and allowlisted tool calls still happen through the host-side broker.
 
-```lua
--- In production, keep the runtime container networkless.
--- Model calls and tool calls happen through controlled host transports.
+```yaml
+sandbox:
+  network: none
 ```
 
 {{icon cable}}

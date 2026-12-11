@@ -88,7 +88,7 @@ Three patterns show up again and again in production workflows:
 
 :::callout{kind="note" title="Three patterns"}
 - Assert capability boundaries (what tools can or cannot happen)
-- Assert progress markers (state keys and stage transitions)
+- Assert progress markers (state keys and values)
 - Assert output shape + constraints (existence, patterns, ranges)
 :::
 
@@ -101,10 +101,10 @@ Tactus ships with a rich library of built-in steps so you can focus on intent, n
 - `the deploy tool should be called with env=prod`
 :::
 
-:::card{title="State + stages"}
+:::card{title="State"}
 - `the state message_id should exist`
-- `the stage should be complete`
-- `the stage should transition from draft to send`
+- `the state count should be 5`
+- `the state error should exist`
 :::
 
 :::card{title="Outputs"}

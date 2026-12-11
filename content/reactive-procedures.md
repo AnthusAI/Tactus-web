@@ -14,7 +14,7 @@ A normal procedure runs once, returns, and exits. A **reactive procedure** stays
 
 ::button{href="#example" label="See a whole one" size="lg"}
 
-:::callout{kind="info" title="Released in 0.55.0"}
+:::callout{kind="note" title="Released in 0.55.0"}
 Reactive procedures ship in Tactus 0.55.0, locally and on Lambda durable functions. The Lambda host and its example stack have run on real AWS. See [all hosts](/hosts/#status).
 :::
 

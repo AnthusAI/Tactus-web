@@ -98,16 +98,16 @@
     },
     {
       "id": "staged_tools",
-      "title": "Least Privilege, Applied Per Stage",
+      "title": "Least Privilege, Applied Per Step",
       "startSec": 115.88581250000001,
       "endSec": 135.41568750000002,
       "cues": [
         {
           "id": "staged_tools",
-          "label": "Staged Tools",
+          "label": "Per-Step Tools",
           "startSec": 115.88581250000001,
           "endSec": 135.41568750000002,
-          "text": "Tools aren\u2019t just convenience \u2014 they\u2019re the capability surface. If you want safe autonomy, you can\u2019t give the agent a broad, always-on toolbelt and hope it behaves.\n Instead, design your workflow in stages. Give the right tools at the right time \u2014 and remove them when you don\u2019t need them.\n This is least privilege, made concrete.",
+          "text": "Tools aren\u2019t just convenience \u2014 they\u2019re the capability surface. If you want safe autonomy, you can\u2019t give the agent a broad, always-on toolbelt and hope it behaves.\n Instead, design your workflow in steps. Give the right tools at the right time \u2014 and remove them when you don\u2019t need them.\n This is least privilege, made concrete.",
           "bullets": []
         }
       ]
@@ -123,7 +123,7 @@
           "label": "Sandbox + Broker",
           "startSec": 135.41568750000002,
           "endSec": 171.80743750000002,
-          "text": "Once you let an agent write files or run code, you want a cage. Tactus runs orchestration inside a sandboxed Lua environment, and when sandboxing is enabled, inside an ephemeral container.\n But containers answer only one security question: what can it touch? The other question is: what can it steal?\n The broker boundary is the game changer. Keep the runtime secretless and networkless by default. The sandbox can request tool calls, but it never holds provider keys. The keys live outside the sandbox, in a trusted broker.\n When there\u2019s nothing to steal, a whole class of attacks collapses.",
+          "text": "Once you let an agent write files or run code, you want a cage. Tactus runs orchestration inside a sandboxed Lua environment, and when sandboxing is enabled, inside an ephemeral container.\n But containers answer only one security question: what can it touch? The other question is: what can it steal?\n The broker boundary is the game changer. Keep the runtime secretless, and seal its network when you can. The sandbox can request tool calls, but it never holds provider keys. The keys live outside the sandbox, in a trusted broker.\n When there\u2019s nothing to steal, a whole class of attacks collapses.",
           "bullets": []
         }
       ]
@@ -139,7 +139,7 @@
           "label": "Recap Emails",
           "startSec": 171.80743750000002,
           "endSec": 193.0344375,
-          "text": "Consider a workflow that drafts and sends recap emails from meeting notes.\n Without guardrails, you either supervise every run, or you give the agent side-effect tools and accept unacceptable risk.\n With staged tools and durable approvals, the agent drafts with read-only tools, a human reviews at a checkpoint, and only after approval does the send tool become available.",
+          "text": "Consider a workflow that drafts and sends recap emails from meeting notes.\n Without guardrails, you either supervise every run, or you give the agent side-effect tools and accept unacceptable risk.\n With separate agents and durable approvals, the agent drafts with read-only tools, a human reviews at a checkpoint, and only after approval does the step that holds the send tool run.",
           "bullets": []
         }
       ]

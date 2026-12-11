@@ -1,0 +1,141 @@
+---
+title: The Tactus trust model
+description: Who Tactus trusts and who it does not, what procedure code can reach with and without Docker, what each safety layer promises, and how to choose how to run a procedure you did not write.
+type: page
+---
+::band{size="hero" eyebrow="Trust model"}
+# The Tactus trust model
+
+Who Tactus trusts, who it does not, and which layer stands between each of them and your machine. Read it before you run a procedure you did not write, before you give an agent a tool that changes things, and before you put Tactus in front of other people's data.
+
+::button{href="#choosing" label="How should I run it?" size="lg"}
+
+::band
+## The short version {#short}
+
+- **The agent is not trusted.** A model can be wrong, and it can be talked into things by the text it reads. Tactus is built to constrain it.
+- **The procedure file is trusted like any other program you run, unless you put it in the container.** The Lua sandbox keeps honest code inside the capabilities Tactus provides. It is not a wall against code written to break out.
+- **The operator has the last word.** Whoever runs the procedure decides the configuration, the operator policy and whether a container is used. A procedure cannot override them.
+
+:::callout{kind="warning" title="The one rule"}
+Run a procedure you do not trust in the Docker sandbox, and never with `--no-sandbox`.
+:::
+
+This page summarizes the [trust model in the Tactus repository](https://github.com/AnthusAI/Tactus/blob/main/docs/TRUST_MODEL.md), which is the reference. It describes Tactus 0.56.0.
+
+::band{tone="muted"}
+## Who is involved {#parties}
+
+| Party | Who they are | Trusted? | What constrains them |
+| --- | --- | --- | --- |
+| **Operator** | The person or service that starts the run: you at a terminal, a host application, a Lambda function | Yes. The operator is the authority | Nothing in Tactus. The operator sets configuration, the `--policy` file and the sandbox |
+| **Author** | Whoever wrote the `.tac` file. Often the operator; sometimes a colleague, a download or a model | Like any code you choose to run | The Lua sandbox, policy, and the container if the operator uses one |
+| **Agent** | The model taking turns inside a procedure | No | The tools the procedure gives it, policy (author and operator layers), human approvals, iteration limits |
+| **Content** | Web pages, documents, tool results and messages the agent reads | No. Treat it as hostile input to the agent | It can only act through the agent, so everything that constrains the agent constrains it |
+| **Tools and MCP servers** | The functions, programs and servers a procedure calls | As much as you trust their code and their vendor | Policy decides whether a call happens. Nothing in Tactus inspects what an allowed tool does inside |
+| **People answering** | Whoever approves, rejects or types an answer to a `Human` request | Yes, for the question asked | The channel that delivers the request. Tactus does not authenticate the person; the channel does |
+| **Configuration files** | `.tactus/config.yml`, a procedure's sidecar `.tac.yml`, environment variables | Yes. They are operator-level | Nothing. A sidecar file can mount host folders and change sandbox settings, so treat a `.tac.yml` you did not write as untrusted code |
+| **Model provider** | The service that runs the model | With everything you send it | Your provider agreement. Prompts, tool results and file contents the agent sees leave your machine |
+
+::band
+## Two different questions {#two-questions}
+
+Most confusion about safety in Tactus comes from mixing up two questions.
+
+:::card-grid{columns=2 label="The two questions"}
+:::card{title="What can the agent do?"}
+Only what the procedure lets it do: call the tools it was given, with policy checking every call. This holds in every run, with or without Docker. It is the question Tactus answers best.
+:::
+
+:::card{title="What can the procedure's own code do?"}
+This depends on how the procedure is run. Without a container the answer is "more than you might expect", and the next section is exact about it.
+:::
+:::
+
+::band{tone="muted"}
+## What procedure code can reach {#reach}
+
+Procedure code is the Lua in the `.tac` file: the `Procedure` function, inline tool functions and anything they `require`.
+
+| Capability | Without Docker (`--no-sandbox`, embedding, IDE fallback) | In the Docker sandbox |
+| --- | --- | --- |
+| Lua `io`, the real `os`, `load`, `dofile`, the Python bridge | Removed | Removed |
+| Read and write files **under the procedure's folder** with `File` and `tactus.io` | Yes | Yes, in the mounted workspace |
+| Read and write files outside the procedure's folder with `File` | Only in folders the operator allows (`--allow-files`) | Only inside the container and its mounts |
+| Read or write the runtime's own files: `.tactus` and `.tac` folders, the operator's policy file, saved state and policy history | Refused | Refused |
+| Absolute paths through `tactus.io.*` (CSV, JSON, Parquet and the rest) | Refused | Refused |
+| `../` paths that leave the procedure's folder | Refused | Refused |
+| Read environment variables with `os.getenv` | Only variables the operator allows (`--allow-env`); others read as `nil` | Only allowed variables of the container's environment, which holds no provider keys |
+| Network requests through standard library modules such as `tactus.web` | Yes, from the host | Yes, from the container unless `sandbox.network: none` |
+| Run a host program (`Tool { use = "cli.<command>" }`) or a Python function (`Tool { use = "plugin.<module>.<function>" }`) | Yes, with the operator's rights | Inside the container |
+| Call model providers | Yes, with keys from the host environment | Through the host-side broker; the container never holds the keys |
+| Use unlimited memory and time | Yes, unless `lua_sandbox` limits are set | Bounded by the container's memory, CPU and timeout |
+
+### What the operator can widen {#widen}
+
+Since Tactus 0.56.0, files and environment variables are closed by default and opened by the operator, never by the procedure.
+
+| To allow | One run | Every run on this machine | A deployed host | Your own application |
+| --- | --- | --- | --- | --- |
+| A folder for `File` | `--allow-files <folder>` | `procedure_access.file_directories` in `~/.tactus/config.yml` | `TACTUS_ALLOW_FILE_DIRECTORIES` | `allowed_file_directories=[...]` |
+| An environment variable | `--allow-env <NAME>` | `procedure_access.environment_variables` in `~/.tactus/config.yml` | `TACTUS_ALLOW_ENVIRONMENT_VARIABLES` | `allowed_environment_variables=[...]` |
+
+These settings are read only from places the procedure's author does not control. A sidecar file or a project `.tactus/config.yml` that names them is ignored.
+
+:::callout{kind="note" title="Upgrading from 0.55 or earlier"}
+Versions up to 0.55 let `File` reach any path and let `os.getenv` read any variable when you ran without Docker. Procedures that relied on that now get a clear error that names the setting to change. See [Sandboxing and the layer model](/sandboxing/#procedure-access) and the [upgrade notes](https://github.com/AnthusAI/Tactus/blob/main/docs/UPGRADING.md).
+:::
+
+These defaults stop mistakes, and stop a procedure from helping itself to your files and keys. They are enforced in the same process as the procedure, so they are not containment of code built to attack the runtime. A `cli.` or `plugin.` tool, for example, runs with your full rights. For procedures you do not trust, use the container.
+
+::band
+## What each layer promises {#layers}
+
+| Layer | Present | Promises | Does not promise |
+| --- | --- | --- | --- |
+| **Lua sandbox** | Every run | Procedure code reaches the host only through Tactus primitives, standard library modules, host-registered modules and declared tools. Mistakes and model-written code stay inside those | Containment of hostile code. It runs in the same process as the runtime. The capabilities it allows (files, environment, network, tools) are powerful |
+| **Policy (author and operator)** | Every run that has a policy | Every tool call, model call, sub-procedure, human step, file read or write, web search and host function is decided before it happens, and both layers must allow it. The operator's layer cannot be seen or changed by the procedure | Anything about what an allowed tool does inside. Protection from hostile procedure code without a container, because the check runs in the same process |
+| **Human approval** | Where the procedure asks, or policy requires it | The run stops until a person answers | That the person read the request carefully, or that the person is who you think. The channel decides that |
+| **Docker sandbox and broker** | When the operator uses it (required by `tactus run` unless `--no-sandbox`) | The procedure runs in a throwaway container with only the workspace mounted. Provider keys stay on the host. Policy is decided on the host, outside the container | Network isolation by default (the default network is `bridge`). A hardened container: capabilities are not dropped and the root filesystem is writable. Protection of the files in the mounted workspace |
+| **Sealed network** | `sandbox.network: none` | The container cannot reach the internet directly | Anything about what the host-side broker is asked to do on its behalf |
+| **Per-invocation hosts** (Lambda, AgentCore) | When deployed that way | Each invocation starts clean, with the IAM permissions you gave it | Separation of tenants who share storage. You must scope storage per user or session yourself |
+
+::band{tone="muted"}
+## Choosing how much to trust a procedure {#choosing}
+
+| The procedure is... | Run it like this | Why |
+| --- | --- | --- |
+| Yours, or reviewed by you like any code | Any way you like. `--no-sandbox` is reasonable | It has your rights either way, as a Python script would |
+| Written or edited by a model, and reviewed | Without Docker is acceptable. Add a `Policy` block or an operator policy for the actions that matter | The Lua sandbox and policy are designed for exactly this: honest code that may be wrong |
+| Written by a model and **not** reviewed | Docker sandbox, with an operator policy | Without a container, a mistake can still reach anything an allowed tool, folder or variable gives it |
+| From someone you do not know | Docker sandbox, `sandbox.network: none`, an operator policy, and no sidecar `.tac.yml` from the same source | Assume it is hostile. Only the container contains hostile code |
+| Run for many users | A per-invocation host with storage scoped per user, plus an operator policy | The runtime does not separate tenants for you |
+
+## Choosing how much to trust an agent {#agents}
+
+The agent is never trusted, so the question is how much damage a wrong or manipulated agent could do with what you gave it.
+
+- **Give it the fewest tools that do the job**, and change the set as the procedure moves on. A tool the agent does not have cannot be misused.
+- **Put the irreversible steps in procedure code behind `Human.approve`**, not in a tool the agent can call freely.
+- **Write policy for limits that must hold no matter what the agent says**: amounts, counts, order ("no refund before a lookup"), and required approvals. The operator's policy is the place for limits the author should not be able to relax.
+- **Assume the content it reads is trying to redirect it.** A web page or an email can contain instructions. Policy and tool selection still hold when the agent is fooled; the system prompt does not.
+- **Remember what leaves the machine.** Everything in the agent's context goes to the model provider.
+
+::band
+## Where to read more {#more}
+
+:::card-grid{columns=3 label="Related pages"}
+:::card{title="Threat model summary"}
+[What can go wrong, what stops it, and what is still open.](/threat-model/)
+:::
+
+:::card{title="When to use Tactus"}
+[When Tactus is the right tool, and when it is not.](/when-to-use-tactus/)
+:::
+
+:::card{title="Sandboxing and layers"}
+[How each layer is built and configured.](/sandboxing/)
+:::
+:::
+
+Reference documents in the Tactus repository: [TRUST_MODEL.md](https://github.com/AnthusAI/Tactus/blob/main/docs/TRUST_MODEL.md), [THREAT_MODEL.md](https://github.com/AnthusAI/Tactus/blob/main/docs/THREAT_MODEL.md), [SANDBOXING.md](https://github.com/AnthusAI/Tactus/blob/main/docs/SANDBOXING.md) and [POLICY.md](https://github.com/AnthusAI/Tactus/blob/main/docs/POLICY.md).

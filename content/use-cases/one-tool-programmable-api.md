@@ -198,6 +198,6 @@ The public Plexus docs describe the concrete runtime surface: [Plexus MCP / Tact
 ::band{columns="cta"}
 ## See the broader architecture
 
-The same control surfaces show up across Tactus: sandboxing, secretless execution, staged capabilities, and human checkpoints.
+The same control surfaces show up across Tactus: sandboxing, secretless execution, per-step tool sets, and human checkpoints.
 
 ::button{href="/guardrails/" label="Read the Guardrails" size="lg"}

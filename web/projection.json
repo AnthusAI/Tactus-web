@@ -106,6 +106,18 @@
           {
             "label": "Sandboxing and Layers",
             "href": "/sandboxing/"
+          },
+          {
+            "label": "Trust Model",
+            "href": "/trust-model/"
+          },
+          {
+            "label": "Threat Model Summary",
+            "href": "/threat-model/"
+          },
+          {
+            "label": "When to Use Tactus",
+            "href": "/when-to-use-tactus/"
           }
         ]
       },

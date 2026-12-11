@@ -267,7 +267,7 @@ A high-level agent programming model, with a layered sandbox (Lua, policy, optio
 
 ## Built for real systems
 
-When you’re not there to supervise, the runtime has to be the guardrail: container isolation, networkless execution, and tools that can use secrets without putting them in the agent runtime.
+When you’re not there to supervise, the runtime has to be the guardrail: container isolation, an optional sealed network, and tools that can use secrets without putting them in the agent runtime.
 
 :::card-grid{columns=3 label="Highlights"}
 :::card{title="Optional Docker sandbox" icon="svg-box"}
@@ -318,7 +318,7 @@ You can’t drive fast without brakes. Guardrails are the prerequisite for deleg
 
 ## Sandboxing & Isolation {#sandboxing}
 
-Agents run in a Lua sandbox under a Dogwood policy and, optionally, inside a networkless container, constraining what they can touch and firewalling side effects. Privileged operations are brokered by a separate process that holds the secrets. It’s like letting a burglar into an empty building: even if the agent is compromised, there’s nothing valuable inside to steal—and nowhere to send it.
+Agents run in a Lua sandbox under a Dogwood policy and, when you choose the Docker sandbox, inside an ephemeral container, constraining what they can touch. Privileged operations are brokered by a separate process that holds the secrets. It’s like letting a burglar into an empty building: even if the agent is compromised, there’s nothing valuable inside to steal. Add `sandbox.network: none` and there is nowhere to send anything either.
 
 ::button{href="/sandboxing/" label="Read: Sandboxing"}
 

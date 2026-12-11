@@ -25,7 +25,7 @@ Three complementary books: learn the patterns, dive into the reference, or keep 
 ::band
 ## The AI Engineer’s Toolbox {#learn-toolbox}
 
-A marketing-forward perspective on tool design: schema-first capabilities, inspectable tool calls, programmable gateways, context-efficient discovery, and staged access.
+A marketing-forward perspective on tool design: schema-first capabilities, inspectable tool calls, programmable gateways, context-efficient discovery, and least-privilege tool sets.
 
 ::button{href="/ai-engineers-toolbox/" label="Read: Toolbox"}
 
@@ -75,7 +75,7 @@ Watch the story: visuals + narration that mirror the articles.
 ::band
 ## Sandboxing & Isolation {#learn-sandboxing}
 
-Agents run in a Lua sandbox inside a networkless container, constraining what they can touch and firewalling side effects. Privileged operations are brokered by a separate process that holds the secrets. It’s like letting a burglar into an empty building: even if the agent is compromised, there’s nothing valuable inside to steal—and nowhere to send it.
+Agents run in a Lua sandbox under a Dogwood policy and, when you choose the Docker sandbox, inside an ephemeral container, constraining what they can touch. Privileged operations are brokered by a separate process that holds the secrets. It’s like letting a burglar into an empty building: even if the agent is compromised, there’s nothing valuable inside to steal. Add `sandbox.network: none` and there is nowhere to send anything either.
 
 ::button{href="/guardrails/#sandboxing" label="Read: Sandboxing"}
 

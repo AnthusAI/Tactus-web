@@ -611,7 +611,7 @@
       "id": "guardrails-as-first-class-architecture",
       "title": "Guardrails as First-Class Architecture",
       "startSec": 123.95,
-      "endSec": 193.74999999999994,
+      "endSec": 195.24999999999994,
       "layers": [
         {
           "id": "background",
@@ -687,7 +687,7 @@
           "id": "defense_in_depth",
           "label": "defense_in_depth",
           "startSec": 123.95,
-          "endSec": 193.74999999999994,
+          "endSec": 195.24999999999994,
           "text": "This is the philosophy behind Tactus. Guardrails are not add-ons you bolt on later. They're architectural decisions baked into the execution model. No single technique solves everything. Guardrails work as defense in depth: layers that each reduce a different class of risk. At the top: cost and limits. Hard quotas prevent runaway loops before they become billing nightmares. Prompt engineering. Structured instructions guide behavior and reduce error rates. Context engineering. Curated context ensures the model has the right information, not just all information. Model selection. Choose and fine-tune models for specific capabilities and safety profiles. Tool selection. Give the agent only the capabilities it needs, and change the tool set as the workflow moves on. Code sandboxing. Isolated execution environments prevent unauthorized system access. Container isolation. Ephemeral containers constrain what the runtime can touch and firewall side effects inside the container.",
           "segments": [
             {
@@ -765,37 +765,37 @@
             {
               "type": "tts",
               "startSec": 171.54999999999995,
-              "endSec": 177.94999999999996,
+              "endSec": 179.44999999999996,
               "text": "Tool selection. Give the agent only the capabilities it needs, and change the tool set as the workflow moves on."
             },
             {
               "type": "pause",
-              "startSec": 177.94999999999996,
-              "endSec": 178.29999999999995,
+              "startSec": 179.44999999999996,
+              "endSec": 179.79999999999995,
               "durationSec": 0.35
             },
             {
               "type": "tts",
-              "startSec": 178.29999999999995,
-              "endSec": 184.89999999999995,
+              "startSec": 179.79999999999995,
+              "endSec": 186.39999999999995,
               "text": "Code sandboxing. Isolated execution environments prevent unauthorized system access."
             },
             {
               "type": "pause",
-              "startSec": 184.89999999999995,
-              "endSec": 185.24999999999994,
+              "startSec": 186.39999999999995,
+              "endSec": 186.74999999999994,
               "durationSec": 0.35
             },
             {
               "type": "tts",
-              "startSec": 185.24999999999994,
-              "endSec": 193.39999999999995,
+              "startSec": 186.74999999999994,
+              "endSec": 194.89999999999995,
               "text": "Container isolation. Ephemeral containers constrain what the runtime can touch and firewall side effects inside the container."
             },
             {
               "type": "pause",
-              "startSec": 193.39999999999995,
-              "endSec": 193.74999999999994,
+              "startSec": 194.89999999999995,
+              "endSec": 195.24999999999994,
               "durationSec": 0.35
             }
           ],
@@ -806,8 +806,8 @@
     {
       "id": "least-privilege-by-design",
       "title": "Least Privilege by Design",
-      "startSec": 194.24999999999994,
-      "endSec": 228.54999999999993,
+      "startSec": 195.74999999999994,
+      "endSec": 228.89999999999992,
       "layers": [
         {
           "id": "background",
@@ -818,7 +818,7 @@
               "type": "Background",
               "props": {
                 "color": "#fdfdfd",
-                "sceneStartSec": 191.24999999999994
+                "sceneStartSec": 192.74999999999994
               }
             }
           ]
@@ -835,7 +835,7 @@
                 "x": 960,
                 "y": 180,
                 "textAlign": "center",
-                "sceneStartSec": 191.24999999999994
+                "sceneStartSec": 192.74999999999994
               }
             }
           ]
@@ -855,7 +855,7 @@
                 "align": "center",
                 "maxWidth": 1500,
                 "font": "serif",
-                "sceneStartSec": 191.24999999999994
+                "sceneStartSec": 192.74999999999994
               }
             }
           ]
@@ -872,7 +872,7 @@
                 "containerHeight": 650,
                 "x": 960,
                 "y": 690,
-                "sceneStartSec": 191.24999999999994
+                "sceneStartSec": 192.74999999999994
               }
             }
           ]
@@ -882,74 +882,74 @@
         {
           "id": "least_privilege",
           "label": "least_privilege",
-          "startSec": 194.24999999999994,
-          "endSec": 228.54999999999993,
+          "startSec": 195.74999999999994,
+          "endSec": 228.89999999999992,
           "text": "Tactus enforces least privilege by design, across multiple dimensions. Minimal toolsets: agents get only the tools they need, not a kitchen sink. Curated context: relevant information only, not everything. Network isolation: you can seal the container's network. Secretless broker: credentials stay outside, the agent requests work but never holds keys. Per-turn tools: each step gets only the tools it needs.",
           "segments": [
             {
               "type": "tts",
-              "startSec": 194.24999999999994,
-              "endSec": 199.14999999999995,
+              "startSec": 195.74999999999994,
+              "endSec": 200.64999999999995,
               "text": "Tactus enforces least privilege by design, across multiple dimensions."
             },
             {
               "type": "pause",
-              "startSec": 199.14999999999995,
-              "endSec": 199.54999999999995,
+              "startSec": 200.64999999999995,
+              "endSec": 201.04999999999995,
               "durationSec": 0.4
             },
             {
               "type": "tts",
-              "startSec": 199.54999999999995,
-              "endSec": 205.49999999999994,
+              "startSec": 201.04999999999995,
+              "endSec": 206.99999999999994,
               "text": "Minimal toolsets: agents get only the tools they need, not a kitchen sink."
             },
             {
               "type": "pause",
-              "startSec": 205.49999999999994,
-              "endSec": 205.84999999999994,
+              "startSec": 206.99999999999994,
+              "endSec": 207.34999999999994,
               "durationSec": 0.35
             },
             {
               "type": "tts",
-              "startSec": 205.84999999999994,
-              "endSec": 210.39999999999995,
+              "startSec": 207.34999999999994,
+              "endSec": 211.89999999999995,
               "text": "Curated context: relevant information only, not everything."
             },
             {
               "type": "pause",
-              "startSec": 210.39999999999995,
-              "endSec": 210.74999999999994,
+              "startSec": 211.89999999999995,
+              "endSec": 212.24999999999994,
               "durationSec": 0.35
             },
             {
               "type": "tts",
-              "startSec": 210.74999999999994,
-              "endSec": 215.59999999999994,
+              "startSec": 212.24999999999994,
+              "endSec": 217.54999999999995,
               "text": "Network isolation: you can seal the container's network."
             },
             {
               "type": "pause",
-              "startSec": 215.59999999999994,
-              "endSec": 215.94999999999993,
+              "startSec": 217.54999999999995,
+              "endSec": 217.89999999999995,
               "durationSec": 0.35
             },
             {
               "type": "tts",
-              "startSec": 215.94999999999993,
-              "endSec": 222.64999999999992,
+              "startSec": 217.89999999999995,
+              "endSec": 224.59999999999994,
               "text": "Secretless broker: credentials stay outside, the agent requests work but never holds keys."
             },
             {
               "type": "pause",
-              "startSec": 222.64999999999992,
-              "endSec": 222.99999999999991,
+              "startSec": 224.59999999999994,
+              "endSec": 224.94999999999993,
               "durationSec": 0.35
             },
             {
               "type": "tts",
-              "startSec": 222.99999999999991,
-              "endSec": 228.54999999999993,
+              "startSec": 224.94999999999993,
+              "endSec": 228.89999999999992,
               "text": "Per-turn tools: each step gets only the tools it needs."
             }
           ],
@@ -960,8 +960,8 @@
     {
       "id": "sandboxing-a-secretless-broker-boundary",
       "title": "Sandboxing + a Secretless Broker Boundary",
-      "startSec": 229.04999999999993,
-      "endSec": 281.99999999999994,
+      "startSec": 229.39999999999992,
+      "endSec": 281.94999999999993,
       "layers": [
         {
           "id": "background",
@@ -972,7 +972,7 @@
               "type": "Background",
               "props": {
                 "color": "#fdfdfd",
-                "sceneStartSec": 225.54999999999993
+                "sceneStartSec": 225.89999999999992
               }
             }
           ]
@@ -989,7 +989,7 @@
                 "x": 960,
                 "y": 180,
                 "textAlign": "center",
-                "sceneStartSec": 225.54999999999993
+                "sceneStartSec": 225.89999999999992
               }
             }
           ]
@@ -1009,7 +1009,7 @@
                 "align": "center",
                 "maxWidth": 1500,
                 "font": "serif",
-                "sceneStartSec": 225.54999999999993
+                "sceneStartSec": 225.89999999999992
               }
             }
           ]
@@ -1026,7 +1026,7 @@
                 "containerHeight": 650,
                 "x": 960,
                 "y": 690,
-                "sceneStartSec": 225.54999999999993
+                "sceneStartSec": 225.89999999999992
               }
             }
           ]
@@ -1036,50 +1036,50 @@
         {
           "id": "sandbox_broker",
           "label": "sandbox_broker",
-          "startSec": 229.04999999999993,
-          "endSec": 281.99999999999994,
+          "startSec": 229.39999999999992,
+          "endSec": 281.94999999999993,
           "text": "Once you let an agent write files or run code, you want a cage. Tactus runs orchestration inside a sandboxed Lua environment, and when sandboxing is enabled, inside an ephemeral container. But containers answer only one security question: what can it touch? The other question is: what can it steal? The broker boundary is the game changer. Keep the runtime secretless, and seal its network when you can. The sandbox can request tool calls, but it never holds provider keys. The keys live outside the sandbox, in a trusted broker. This is the security model: don't make secrets hard to steal—make sure there are no secrets inside the runtime to steal. It's like letting a burglar into an empty building. Even if they get in, there's nothing valuable to take.",
           "segments": [
             {
               "type": "tts",
-              "startSec": 229.04999999999993,
-              "endSec": 242.29999999999993,
+              "startSec": 229.39999999999992,
+              "endSec": 242.64999999999992,
               "text": "Once you let an agent write files or run code, you want a cage. Tactus runs orchestration inside a sandboxed Lua environment, and when sandboxing is enabled, inside an ephemeral container."
             },
             {
               "type": "pause",
-              "startSec": 242.29999999999993,
-              "endSec": 242.79999999999993,
+              "startSec": 242.64999999999992,
+              "endSec": 243.14999999999992,
               "durationSec": 0.5
             },
             {
               "type": "tts",
-              "startSec": 242.79999999999993,
-              "endSec": 250.79999999999993,
+              "startSec": 243.14999999999992,
+              "endSec": 251.14999999999992,
               "text": "But containers answer only one security question: what can it touch? The other question is: what can it steal?"
             },
             {
               "type": "pause",
-              "startSec": 250.79999999999993,
-              "endSec": 251.29999999999993,
+              "startSec": 251.14999999999992,
+              "endSec": 251.64999999999992,
               "durationSec": 0.5
             },
             {
               "type": "tts",
-              "startSec": 251.29999999999993,
-              "endSec": 266.99999999999994,
+              "startSec": 251.64999999999992,
+              "endSec": 266.94999999999993,
               "text": "The broker boundary is the game changer. Keep the runtime secretless, and seal its network when you can. The sandbox can request tool calls, but it never holds provider keys. The keys live outside the sandbox, in a trusted broker."
             },
             {
               "type": "pause",
-              "startSec": 266.99999999999994,
-              "endSec": 267.44999999999993,
+              "startSec": 266.94999999999993,
+              "endSec": 267.3999999999999,
               "durationSec": 0.45
             },
             {
               "type": "tts",
-              "startSec": 267.44999999999993,
-              "endSec": 281.99999999999994,
+              "startSec": 267.3999999999999,
+              "endSec": 281.94999999999993,
               "text": "This is the security model: don't make secrets hard to steal—make sure there are no secrets inside the runtime to steal. It's like letting a burglar into an empty building. Even if they get in, there's nothing valuable to take."
             }
           ],
@@ -1090,8 +1090,8 @@
     {
       "id": "a-concrete-example",
       "title": "A Concrete Example",
-      "startSec": 282.49999999999994,
-      "endSec": 309.54999999999995,
+      "startSec": 282.44999999999993,
+      "endSec": 308.94999999999993,
       "layers": [
         {
           "id": "background",
@@ -1102,7 +1102,7 @@
               "type": "Background",
               "props": {
                 "color": "#fdfdfd",
-                "sceneStartSec": 278.49999999999994
+                "sceneStartSec": 278.44999999999993
               }
             }
           ]
@@ -1119,7 +1119,7 @@
                 "x": 960,
                 "y": 200,
                 "textAlign": "center",
-                "sceneStartSec": 278.49999999999994
+                "sceneStartSec": 278.44999999999993
               }
             }
           ]
@@ -1140,7 +1140,7 @@
                 "maxWidth": 1400,
                 "font": "serif",
                 "lineHeight": 1.35,
-                "sceneStartSec": 278.49999999999994
+                "sceneStartSec": 278.44999999999993
               }
             }
           ]
@@ -1150,38 +1150,38 @@
         {
           "id": "recap_emails",
           "label": "recap_emails",
-          "startSec": 282.49999999999994,
-          "endSec": 309.54999999999995,
+          "startSec": 282.44999999999993,
+          "endSec": 308.94999999999993,
           "text": "Consider a workflow that drafts and sends recap emails from meeting notes. Without guardrails, you either supervise every run, or you give the agent side-effect tools and accept unacceptable risk. With separate agents and durable approvals, the agent drafts with read-only tools, a human reviews at a checkpoint, and only after approval does the step that holds the send tool run.",
           "segments": [
             {
               "type": "tts",
-              "startSec": 282.49999999999994,
-              "endSec": 288.84999999999997,
+              "startSec": 282.44999999999993,
+              "endSec": 288.79999999999995,
               "text": "Consider a workflow that drafts and sends recap emails from meeting notes."
             },
             {
               "type": "pause",
-              "startSec": 288.84999999999997,
-              "endSec": 289.24999999999994,
+              "startSec": 288.79999999999995,
+              "endSec": 289.19999999999993,
               "durationSec": 0.4
             },
             {
               "type": "tts",
-              "startSec": 289.24999999999994,
-              "endSec": 297.24999999999994,
+              "startSec": 289.19999999999993,
+              "endSec": 297.19999999999993,
               "text": "Without guardrails, you either supervise every run, or you give the agent side-effect tools and accept unacceptable risk."
             },
             {
               "type": "pause",
-              "startSec": 297.24999999999994,
-              "endSec": 297.69999999999993,
+              "startSec": 297.19999999999993,
+              "endSec": 297.6499999999999,
               "durationSec": 0.45
             },
             {
               "type": "tts",
-              "startSec": 297.69999999999993,
-              "endSec": 309.54999999999995,
+              "startSec": 297.6499999999999,
+              "endSec": 308.94999999999993,
               "text": "With separate agents and durable approvals, the agent drafts with read-only tools, a human reviews at a checkpoint, and only after approval does the step that holds the send tool run."
             }
           ],
@@ -1192,8 +1192,8 @@
     {
       "id": "closing",
       "title": "Closing",
-      "startSec": 310.04999999999995,
-      "endSec": 329.34999999999997,
+      "startSec": 309.44999999999993,
+      "endSec": 328.74999999999994,
       "layers": [
         {
           "id": "background",
@@ -1204,7 +1204,7 @@
               "type": "Background",
               "props": {
                 "color": "#fdfdfd",
-                "sceneStartSec": 305.54999999999995
+                "sceneStartSec": 304.94999999999993
               }
             }
           ]
@@ -1221,7 +1221,7 @@
                 "x": 960,
                 "y": 240,
                 "textAlign": "center",
-                "sceneStartSec": 305.54999999999995
+                "sceneStartSec": 304.94999999999993
               }
             }
           ]
@@ -1242,7 +1242,7 @@
                 "maxWidth": 1500,
                 "font": "serif",
                 "lineHeight": 1.35,
-                "sceneStartSec": 305.54999999999995
+                "sceneStartSec": 304.94999999999993
               }
             }
           ]
@@ -1252,38 +1252,38 @@
         {
           "id": "closing",
           "label": "closing",
-          "startSec": 310.04999999999995,
-          "endSec": 329.34999999999997,
+          "startSec": 309.44999999999993,
+          "endSec": 328.74999999999994,
           "text": "Guardrails aren't a tax. They're the engine of delegation. The race car needs brakes. The surgeon needs protocols. The organization needs governance. The agent needs guardrails. Read the full story at tactus dot run slash guardrails.",
           "segments": [
             {
               "type": "tts",
-              "startSec": 310.04999999999995,
-              "endSec": 314.15,
+              "startSec": 309.44999999999993,
+              "endSec": 313.54999999999995,
               "text": "Guardrails aren't a tax. They're the engine of delegation."
             },
             {
               "type": "pause",
-              "startSec": 314.15,
-              "endSec": 314.54999999999995,
+              "startSec": 313.54999999999995,
+              "endSec": 313.94999999999993,
               "durationSec": 0.4
             },
             {
               "type": "tts",
-              "startSec": 314.54999999999995,
-              "endSec": 324.54999999999995,
+              "startSec": 313.94999999999993,
+              "endSec": 323.94999999999993,
               "text": "The race car needs brakes. The surgeon needs protocols. The organization needs governance. The agent needs guardrails."
             },
             {
               "type": "pause",
-              "startSec": 324.54999999999995,
-              "endSec": 325.04999999999995,
+              "startSec": 323.94999999999993,
+              "endSec": 324.44999999999993,
               "durationSec": 0.5
             },
             {
               "type": "tts",
-              "startSec": 325.04999999999995,
-              "endSec": 329.34999999999997,
+              "startSec": 324.44999999999993,
+              "endSec": 328.74999999999994,
               "text": "Read the full story at tactus dot run slash guardrails."
             }
           ],
@@ -1397,13 +1397,13 @@
       "kind": "scene",
       "sceneId": "guardrails-as-first-class-architecture",
       "startSec": 123.95,
-      "endSec": 193.74999999999994
+      "endSec": 195.24999999999994
     },
     {
       "kind": "transition",
       "id": "guardrails-push-6",
-      "startSec": 193.74999999999994,
-      "endSec": 194.24999999999994,
+      "startSec": 195.24999999999994,
+      "endSec": 195.74999999999994,
       "effect": "slide",
       "ease": "power2.inOut",
       "props": {
@@ -1416,14 +1416,14 @@
     {
       "kind": "scene",
       "sceneId": "least-privilege-by-design",
-      "startSec": 194.24999999999994,
-      "endSec": 228.54999999999993
+      "startSec": 195.74999999999994,
+      "endSec": 228.89999999999992
     },
     {
       "kind": "transition",
       "id": "guardrails-push-7",
-      "startSec": 228.54999999999993,
-      "endSec": 229.04999999999993,
+      "startSec": 228.89999999999992,
+      "endSec": 229.39999999999992,
       "effect": "slide",
       "ease": "power2.inOut",
       "props": {
@@ -1436,14 +1436,14 @@
     {
       "kind": "scene",
       "sceneId": "sandboxing-a-secretless-broker-boundary",
-      "startSec": 229.04999999999993,
-      "endSec": 281.99999999999994
+      "startSec": 229.39999999999992,
+      "endSec": 281.94999999999993
     },
     {
       "kind": "transition",
       "id": "guardrails-push-8",
-      "startSec": 281.99999999999994,
-      "endSec": 282.49999999999994,
+      "startSec": 281.94999999999993,
+      "endSec": 282.44999999999993,
       "effect": "slide",
       "ease": "power2.inOut",
       "props": {
@@ -1456,14 +1456,14 @@
     {
       "kind": "scene",
       "sceneId": "a-concrete-example",
-      "startSec": 282.49999999999994,
-      "endSec": 309.54999999999995
+      "startSec": 282.44999999999993,
+      "endSec": 308.94999999999993
     },
     {
       "kind": "transition",
       "id": "guardrails-push-9",
-      "startSec": 309.54999999999995,
-      "endSec": 310.04999999999995,
+      "startSec": 308.94999999999993,
+      "endSec": 309.44999999999993,
       "effect": "slide",
       "ease": "power2.inOut",
       "props": {
@@ -1476,8 +1476,8 @@
     {
       "kind": "scene",
       "sceneId": "closing",
-      "startSec": 310.04999999999995,
-      "endSec": 329.34999999999997
+      "startSec": 309.44999999999993,
+      "endSec": 328.74999999999994
     }
   ],
   "posterTimeSec": 81,

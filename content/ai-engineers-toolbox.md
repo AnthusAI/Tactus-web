@@ -15,7 +15,7 @@ Agents are not useful because they talk. They’re useful because they *do work*
 2. [Schema-first interfaces (typed I/O)](#schemas)
 3. [Inspectable tool use (what happened?)](#inspectable)
 4. [Deterministic orchestration (agent proposes, code decides)](#determinism)
-5. [Least privilege and staged tool access](#least-privilege)
+5. [Least privilege and per-turn tool access](#least-privilege)
 6. [Reliability: specs, checkpoints, and safe retries](#reliability)
 
 ### Tools are how agents touch reality {#tools-are-capabilities}
@@ -67,7 +67,7 @@ Tactus supports directly invoking tools from procedure code as well — which gi
 
 ## Least privilege by design {#least-privilege}
 
-Tactus enforces least privilege across multiple dimensions: minimal toolsets (only what's needed), curated context (relevant information, not everything), network isolation (networkless by default), API boundaries (secretless broker), and temporal gating (capabilities unlock at the right stage).
+Tactus enforces least privilege across multiple dimensions: minimal toolsets (only what's needed), curated context (relevant information, not everything), optional network isolation (`sandbox.network: none`), API boundaries (secretless broker), and per-turn tool sets (an agent gets different tools on different turns, and approval-gated steps live in procedure code).
 
 The safest tool is the one the agent doesn't have—and the safest credential is the one it never touches. This is how you build bounded autonomy: the workflow can run on its own for long stretches, and it can still be safe when it reaches a step that needs real side effects.
 

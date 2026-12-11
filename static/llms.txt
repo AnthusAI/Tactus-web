@@ -154,7 +154,27 @@ Host, durability and reactive agents are three separate choices:
   Policy decides only at a Gateway and is an extra operator layer; both must
   allow. Tactus policy is not an operating system firewall; on AgentCore the
   network boundary is the runtime network mode.
-- These adapters are released in Tactus 0.55.0. Do not
+- These adapters were released in Tactus 0.55.0; the current release is 0.56.0. Do not
   describe Tactus itself as alpha: it is production-proven.
 - Pages: /choosing-a-host/, /reactive-agents/, /hosts/, /agentcore/,
   /durable-lambda/, /reactive-procedures/
+
+================================================================================
+TRUST AND SAFETY (TACTUS 0.56.0)
+================================================================================
+
+- The agent is not trusted. The operator (whoever runs the procedure) has the
+  last word. A procedure file is trusted like any program you run, unless you
+  run it in the Docker sandbox. The Lua sandbox is not a containment boundary.
+- Run a procedure you do not trust in the Docker sandbox, with an operator
+  policy and sandbox.network: none. Never use --no-sandbox for it.
+- Without Docker, File reads and writes only inside the procedure's folder,
+  and os.getenv returns nil unless the operator allowed the variable
+  (--allow-files, --allow-env, or procedure_access in ~/.tactus/config.yml).
+  Versions up to 0.55 allowed both by default. A procedure cannot widen them.
+- The default container network is bridge, not sealed. Set sandbox.network:
+  none to seal it. Do not describe containers as networkless by default.
+- Stages and Stage.* do not exist. Give an agent only the tools a step needs
+  (separate agents, or per-turn tools), and put irreversible steps in
+  procedure code behind Human.approve.
+- Pages: /trust-model/, /threat-model/, /when-to-use-tactus/

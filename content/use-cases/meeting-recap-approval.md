@@ -14,7 +14,7 @@ Draft an email recap from messy notes, pause for review, then send - with durabl
 This is a classic “agent + tools + side effects” workflow. The hard part isn’t generating text - it’s making the system safe when you’re not watching every run.
 
 :::callout{kind="tip" title="Guardrails to use"}
-- [Guardrails](/guardrails/): staged tool access and “review before send”
+- [Guardrails](/guardrails/): least-privilege tools and “review before send”
 - [Behavior specs](/specifications/): `send_email` must never be called without approval
 - [Validation](/validation/): subject/body/action items must be present and shaped correctly
 :::

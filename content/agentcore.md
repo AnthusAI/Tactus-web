@@ -12,7 +12,7 @@ A Tactus procedure can run on [AgentCore Runtime](https://docs.aws.amazon.com/be
 
 ::button{href="#deploy" label="Deploy it" size="lg"}
 
-:::callout{kind="info" title="Released in 0.55.0"}
+:::callout{kind="note" title="Released in 0.55.0"}
 The AgentCore adapter ships in Tactus 0.55.0 as `tactus[agentcore]`. It was run on real AWS (us-east-2, December 2026) and everything it created was torn down. Details are under [what was verified](#verified). It is optional: base Tactus never imports it.
 :::
 

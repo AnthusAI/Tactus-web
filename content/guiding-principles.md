@@ -79,9 +79,9 @@ Powerful agents need a cage. Tactus’s default posture is isolation: sandboxed 
 A key opinion is **secretless execution**: don’t just “hide” credentials from the model - keep them out of the runtime environment entirely. The agent gets results, not keys.
 
 :::callout{kind="note" title="Isolation defaults"}
-- Networkless by default, with model/tool calls brokered
+- Docker by default for `tactus run`, with an optional sealed network (`sandbox.network: none`) and model/tool calls brokered
 - API keys stay outside the runtime and out of prompts
-- Least-privilege toolsets and staged access by workflow phase
+- Least-privilege toolsets, and different tools for different steps of the workflow
 - Clear trust boundaries + a lightweight threat model
 :::
 
@@ -92,13 +92,13 @@ This is the difference between “the agent promised not to” and “the system
 
 Approvals aren’t just UX - they’re a security primitive. But they only scale when the workflow can pause, checkpoint, and resume later without keeping a process alive.
 
-That’s why durability shows up as a first-class concern: long-running workflows, staged access to tools, and “review before irreversible actions” can be the default instead of a fragile convention.
+That’s why durability shows up as a first-class concern: long-running workflows, least-privilege tools at each step, and “review before irreversible actions” can be the default instead of a fragile convention.
 
 ::band
 ## Where to Go Next
 
 - [Guardrails](/guardrails/): sandboxing, least privilege, and enforceable boundaries
-- [The AI Engineer’s Toolbox](/ai-engineers-toolbox/): schema-first tools, inspectable calls, staged access
+- [The AI Engineer’s Toolbox](/ai-engineers-toolbox/): schema-first tools, inspectable calls, least-privilege tool sets
 - [Validation](/validation/): contracts at the procedure boundary
 - [Behavior specifications](/specifications/): invariants, regression protection, vanishing features
 - [Evaluations](/evaluations/): reliability over datasets, drift detection, measurable quality

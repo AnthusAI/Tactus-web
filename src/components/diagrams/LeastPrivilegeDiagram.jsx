@@ -28,7 +28,7 @@ const LeastPrivilegeDiagram = ({
     },
     {
       name: "Network Isolation",
-      description: "Default networkless execution",
+      description: "Optional sealed network",
       Icon: WifiOff,
     },
     {
@@ -37,8 +37,8 @@ const LeastPrivilegeDiagram = ({
       Icon: Lock,
     },
     {
-      name: "Temporal Gating",
-      description: "Tools available only when workflow stage requires",
+      name: "Per-Turn Tools",
+      description: "Each step gets only the tools it needs",
       Icon: Clock,
     },
   ]

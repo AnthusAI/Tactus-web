@@ -628,7 +628,7 @@
           "type": "tts",
           "startSec": 333.6699999999999,
           "endSec": 346.9699999999999,
-          "text": "Tactus runs agent code in a restricted Lua sandbox inside a networkless container. The agent can do real work, but it can't vandalize your system or phone home to some attacker's website.",
+          "text": "Tactus runs agent code in a restricted Lua sandbox inside a container. The agent can do real work, but it can't vandalize your system or phone home to some attacker's website.",
           "segmentPath": "/Users/ryan.porter/Projects/Tactus-web/videos/.videoml/out/intro/env/development/segments/sandboxing--sandboxing--tts--d0e768827a4c--1.wav",
           "durationSec": 13.3,
           "rawDurationSec": 13.3,

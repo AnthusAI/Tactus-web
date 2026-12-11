@@ -12,7 +12,7 @@ You do not need a long-running process, a durable function or a reactive event l
 
 ::button{href="#idea" label="See it in one minute" size="lg"}
 
-:::callout{kind="info" title="Released in 0.55.0"}
+:::callout{kind="note" title="Released in 0.55.0"}
 Sessions, the Python host and the Lambda handler ship in Tactus 0.55.0. The commands and code on this page are the ones in the Tactus guide, and the example runs without a model when you add `--mock-all` or `--mock`. The [AgentCore](/agentcore/) and [plain Lambda](#plain-lambda) paths need an AWS account, and this site does not list them as verified on real AWS. See [all hosts](/hosts/#status).
 :::
 

@@ -52,7 +52,7 @@ You don’t need the Electron app. You can run agents via the CLI, run the web I
 
 :::card-grid{columns=3 label="Install options"}
 :::card{title="Option 1: Tactus CLI"}
-Install the Python package to run agents from your terminal. This is the core runtime. Docker is required for the default sandboxed execution mode.
+Install the Python package to run agents from your terminal. This is the core runtime. Docker is required for the default sandboxed execution mode. Run procedures you did not write in that mode: see the [trust model](/trust-model/).
 
 ```bash
 $ pip install tactus
@@ -66,7 +66,8 @@ $ tactus test 01-getting-started/01-hello-world.tac --mock
 $ export OPENAI_API_KEY=your-key
 $ tactus run 01-getting-started/01-hello-world.tac
 
-# No Docker? Opt out explicitly (no isolation)
+# No Docker? Opt out explicitly. The Lua sandbox and policy still apply,
+# and File and os.getenv are confined by default, but there is no container
 $ tactus run 01-getting-started/01-hello-world.tac --no-sandbox
 ```
 :::

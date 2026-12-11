@@ -31,7 +31,7 @@ $ cd Tactus-examples
 $ tactus test 01-getting-started/01-hello-world.tac --mock
 
 # Docker sandboxing is required by default
-# Use --no-sandbox to opt out when isolation is not needed
+# Use --no-sandbox only for procedures you trust (see the trust model)
 
 # Run it for real (requires OPENAI_API_KEY)
 $ export OPENAI_API_KEY=your-key
@@ -60,7 +60,7 @@ Source: {{example-link hello-world}} · [How to download and run examples](/exam
 2. Clone examples: `git clone https://github.com/AnthusAI/Tactus-examples.git`
 3. Run specs without API keys: `tactus test 01-getting-started/01-hello-world.tac --mock`
 4. Run for real: `export OPENAI_API_KEY=your-key`, then `tactus run 01-getting-started/01-hello-world.tac`
-5. No Docker? Add `--no-sandbox` to the `tactus run` command to opt out explicitly.
+5. No Docker? Add `--no-sandbox` to the `tactus run` command to opt out explicitly, but only for procedures you wrote or reviewed. See the [trust model](/trust-model/).
 :::
 :::
 

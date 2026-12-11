@@ -12,7 +12,7 @@ Durability is about **one run pausing and resuming**. It is not what makes an ag
 
 ::button{href="#deploy" label="Deploy it" size="lg"}
 
-:::callout{kind="info" title="Released in 0.55.0"}
+:::callout{kind="note" title="Released in 0.55.0"}
 The durable Lambda adapter ships in Tactus 0.55.0 as `tactus[aws-durable]`. The example stack was deployed to real AWS (us-east-2, December 2026): deploy, invoke, approval, the timed wait and the callback timeout all worked. See [all hosts](/hosts/#status).
 :::
 

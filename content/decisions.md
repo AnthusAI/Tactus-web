@@ -152,11 +152,11 @@ name = Decision {
 | `provider_options` | Optional. The provider's own settings; see [Providers](#providers) |
 | `timeout_seconds` | Optional. 30 by default |
 
-The name on the left is the decision's name. Mocks, specifications and policy rules all refer to it by that name. `Decision "name" { ... }` is the same thing written with the name as a string.
+The name on the left is the decision's name. Mocks, specifications and policy rules all refer to it by that name. `Decision "name" { ... }` declares the same thing with the name as a string; fetch it where it is used with `local name = Decision("name")`.
 
 `provider` and `model` can be left out of the block when the configuration sets defaults (see [Configuration](#configuration)). Pin a dated model version in the block for anything in production, because thresholds are tuned against one model's calibration.
 
-A misspelled field, an unknown provider, a threshold outside 0 to 1 and every other mistake on this page is reported by `tactus validate` before anything runs.
+`tactus validate` checks the block and its questions before anything runs: a misspelled field, an unknown provider or question builder, a threshold outside 0 to 1, levels that are not an ordered list. It does not check mocks, specification steps or policy rules. `tactus test --mock` checks the mocks and steps, and `tactus policy validate` checks the rules against the decision's recorded fields.
 
 ::band{tone="muted"}
 ## The three question types {#questions}
@@ -450,7 +450,7 @@ forbid (principal, action in Tactus::Action::"Decision", resource)
 when temporal { formerly within 1h Tactus::Action::"escalate"::response{} };
 ```
 
-The request a rule sees carries `input.provider`, `input.model` and `input.question_count`. A rule on the `"Model"` group, such as an operator's limit on model providers, applies to decisions as well as agents.
+A rule that names one decision can read `context.input.provider`, `context.input.model` and `context.input.question_count`. A rule on a group cannot read the input, because the group's members have different inputs. A rule on the `"Model"` group, such as an operator's limit on model providers, applies to decisions as well as agents.
 
 ### Policy records the answers, and rules can require them
 

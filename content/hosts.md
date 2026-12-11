@@ -49,7 +49,7 @@ AWS is one family of optional hosts. Base Tactus never imports anything from AWS
 ::band{tone="muted"}
 ## Host differences {#compare}
 
-| | Local (`tactus run`) | Plain Lambda | Durable Lambda | AgentCore Runtime |
+| | Local (`tactus run`; add `--no-sandbox` if you have no Docker) | Plain Lambda | Durable Lambda | AgentCore Runtime |
 | --- | --- | --- | --- | --- |
 | The same `.tac` file | Yes | Yes | Yes | Yes |
 | Agents, tools, MCP, state | Yes | Yes | Yes | Yes |

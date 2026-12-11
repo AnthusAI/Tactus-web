@@ -29,8 +29,10 @@ videos/
 
 ## Required Environment Variables
 
-- `VIDEOML_CLI` — absolute path to VideoML CLI (`VideoML/cli/bin/vml.js`)
+- `VIDEOML_CLI` — absolute path to `bin/vml.js` in a built checkout of AnthusAI/videoml-cli (with AnthusAI/videoml-toolchain cloned beside it as `toolchain/`; see README)
 - `BABULUS_BUNDLE` — absolute path to Babulus standard bundle (`Babulus/public/babulus-standard.js`)
+
+- OpenAI key — in `.babulus/config.yml` (gitignored). An exported `OPENAI_API_KEY` overrides it, so unset a stale shell key (`env -u OPENAI_API_KEY ...`).
 
 ## Core Workflow
 

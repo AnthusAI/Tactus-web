@@ -113,6 +113,12 @@ Tactus ships with a rich library of built-in steps so you can focus on intent, n
 - `the output action_items should exist`
 :::
 
+:::card{title="Decisions"}
+- `the decision "triage" should be asked exactly 1 time`
+- `the decision "triage" should not be asked`
+- `the answer "queue" of decision "triage" should be "billing"`
+:::
+
 :::card{title="Flow + safety"}
 - `the procedure should complete successfully`
 - `the total iterations should be less than 20`

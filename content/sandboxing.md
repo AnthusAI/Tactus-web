@@ -152,6 +152,7 @@ tactus run agent.tac --no-sandbox   # runs directly on the host, with a warning
 
 - **The container is secretless.** Tactus refuses to pass common API-key environment variables into it.
 - **A broker does the privileged work.** Model API calls and a small allowlist of host tools run in a host-side process, and results stream back into the container.
+- **Decisions go through the broker too.** A [`Decision`](/decisions/#sandbox) asked inside the container is passed to the broker, which adds the provider key and sends the request only to the provider's own address.
 - **Policy moves to the host.** The runtime inside the container asks the host before every action and reports every outcome. The host holds both policy layers, the operator's policy file and the history. If the container cannot reach the broker, the action is denied.
 
 ## Layer 4: a sealed network (optional) {#network}

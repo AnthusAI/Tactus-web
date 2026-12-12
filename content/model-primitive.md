@@ -16,7 +16,7 @@ The Model primitive is for one thing: predictable inference. A Model takes a str
 - **Versioned:** you can register models and choose which version to run.
 - **Composable:** combine models with ensembles, A/B routing, or fallbacks.
 
-If you need multi-turn reasoning, tool calls, or adaptive dialogue, that is an [Agent](/agent-primitive/). Models are for repeatable predictions with crisp contracts.
+If you need multi-turn reasoning, tool calls, or adaptive dialogue, that is an [Agent](/agent-primitive/). If you need calibrated answers to yes or no, choice and score questions from a hosted decision model, that is a [Decision](/decisions/). Models are for repeatable predictions with crisp contracts.
 
 ## Declare the model
 

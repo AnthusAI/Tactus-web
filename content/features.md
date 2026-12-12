@@ -22,6 +22,10 @@ Procedures always run in a Lua sandbox. For untrusted procedures, add a Docker c
 Dogwood rules decide which tool calls, model calls, human steps and file or web actions are allowed, with an author layer and an operator layer that must both agree. Enforced with or without Docker. [Read: Policy](/policy/)
 :::
 
+:::card{title="Decisions with calibrated answers" icon="svg-check-circle"}
+A `Decision` block asks a decision model (Typesafe Jev or OpenAI Decisions) yes or no, choice and score questions about evidence, and returns numbers you can put a threshold on. Policy records the answers, so a rule can allow an action only after a check passed. [Read: Decisions](/decisions/)
+:::
+
 :::card{title="Sealed network option" icon="svg-wifi-off"}
 When you use the Docker sandbox, you can set **network: none**. This reduces the blast radius: the agent can’t download arbitrary code or steal data directly from inside the runtime environment.
 :::

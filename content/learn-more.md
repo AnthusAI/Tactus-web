@@ -57,6 +57,13 @@ A stateless prediction interface for training, inference, and evaluation. Clean 
 ::button{href="/model-primitive/" label="Read: Model Primitive"}
 
 ::band
+## Decisions {#learn-decisions}
+
+Closed questions about evidence, answered by a decision model with calibrated numbers. Declare thresholds, branch on the verdict, and let policy require a passed check before an action.
+
+::button{href="/decisions/" label="Read: Decisions"}
+
+::band
 ## Agent Primitive {#learn-agent-primitive}
 
 A stateful, tool-using runtime for multi-turn reasoning. Guardrails turn autonomy into shippable behavior.

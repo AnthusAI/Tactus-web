@@ -120,7 +120,7 @@ refund_row = Tool.define {
 }
 
 RefundAgent = Agent {
-  model = "openai/gpt-4o-mini",
+  model = "openai/gpt-6-luna",
   system_prompt = [[
 You are a finance ops assistant.
 Follow the procedure and never execute a refund without either:

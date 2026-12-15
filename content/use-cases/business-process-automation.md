@@ -67,7 +67,7 @@ Return only one label:
 - support: regular product/service support
 - other: anything else
 ]],
-      model = "openai/gpt-4o-mini",
+      model = "openai/gpt-6-luna",
       temperature = 0,
       max_retries = 3
     }
@@ -81,7 +81,7 @@ Assign priority (low, normal, high) based on urgency and risk.
 High for security incidents or regulatory deadlines.
 Return only one label.
 ]],
-      model = "openai/gpt-4o-mini",
+      model = "openai/gpt-6-luna",
       temperature = 0,
       max_retries = 3
     }

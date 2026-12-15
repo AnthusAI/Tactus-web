@@ -50,7 +50,7 @@ The core trick is to make incident handling a procedure with explicit inputs/out
 -- it gathers context early, enforces SOPs, and produces an incident brief before a human joins.
 
 IncidentBrief = Agent {
-  model = "openai/gpt-4o-mini",
+  model = "openai/gpt-6-luna",
   system_prompt = [[
 You are a Level Zero Operator for IT incident response.
 You write concise incident briefs and propose next steps.
@@ -76,7 +76,7 @@ Procedure {
       method = "llm",
       classes = {"availability", "performance", "security", "change", "data", "unknown"},
       prompt = "Classify the incident summary into one label: availability, performance, security, change, data, unknown. Return only the label.",
-      model = "openai/gpt-4o-mini",
+      model = "openai/gpt-6-luna",
       temperature = 0,
       max_retries = 3
     }
@@ -93,7 +93,7 @@ Assign incident severity:
 - sev3: minor/localized
 Return only one label.
 ]],
-      model = "openai/gpt-4o-mini",
+      model = "openai/gpt-6-luna",
       temperature = 0,
       max_retries = 3
     }

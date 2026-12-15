@@ -146,7 +146,7 @@ find_cases = Tool {
 }
 
 investigator = Agent {
-  model = "openai/gpt-4o-mini",
+  model = "openai/gpt-6-luna",
   system_prompt = [[
 Investigate the customer history. Use find_cases when you need facts.
 Call done when you can explain the likely next step.

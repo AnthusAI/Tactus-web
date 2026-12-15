@@ -31,7 +31,7 @@ Define an agent, then call it like a function.
 ::island{name="AnimatedCodeBlock" label="Hello, world" filename="examples-hello-world.tac" hint="Agent" showTypewriter="true" typewriterDelay="0.2" typewriterSpeed="1.1" autoPlay="true" blockWidth="1400"}
 ```tactus
 World = Agent {
-    model = "openai/gpt-4o-mini",
+    model = "openai/gpt-6-luna",
     system_prompt = "Your name is World."
 }
 

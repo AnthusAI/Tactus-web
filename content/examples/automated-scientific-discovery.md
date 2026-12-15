@@ -197,7 +197,7 @@ This forces clarity: “what would change my mind?” becomes part of the artifa
 node = {
   id: "n42",
   parent_id: "n19",
-  config: { model: "gpt-4o-mini", temperature: 0.2, tools: ["search"] },
+  config: { model: "gpt-6-luna", temperature: 0.2, tools: ["search"] },
   status: "completed",
   metrics: { pass_rate: 0.91, cost_usd: 0.06 }
 }

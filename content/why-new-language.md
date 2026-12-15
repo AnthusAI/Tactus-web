@@ -165,7 +165,7 @@ Tactus continues that tradition: it raises the level of abstraction to match wha
 ::island{name="AnimatedCodeBlock" label="Tactus: Hello World" filename="hello_world.tactus" blockWidth="1400" showTypewriter="true" autoPlay="true"}
 ```tactus
 World = Agent {
-    model = "openai/gpt-4o-mini",
+    model = "openai/gpt-6-luna",
     system_prompt = "Your name is World."
 }
 

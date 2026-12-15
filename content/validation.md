@@ -82,7 +82,7 @@ The important part isn’t the library name. It’s the effect: the runtime can 
 guide = Agent {
   name = "guide",
   provider = "openai",
-  model = "openai/gpt-4o-mini",
+  model = "openai/gpt-6-luna",
   system_prompt = "...",
   output = {
     approved = field.boolean{required = true},
